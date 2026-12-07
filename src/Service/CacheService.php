@@ -6,9 +6,6 @@ namespace Reinfi\DependencyInjection\Service;
 
 use Psr\SimpleCache\CacheInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Service
- */
 class CacheService
 {
     public function __construct(

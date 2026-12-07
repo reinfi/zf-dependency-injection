@@ -8,9 +8,6 @@ use PHPUnit\Framework\TestCase;
 use Reinfi\DependencyInjection\Exception\ConfigPathNotFoundException;
 use Reinfi\DependencyInjection\Service\ConfigService;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service
- */
 final class ConfigServiceTest extends TestCase
 {
     public function testItResolvesConfigPath(): void

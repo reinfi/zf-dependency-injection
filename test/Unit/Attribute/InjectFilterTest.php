@@ -12,9 +12,6 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Attribute\InjectFilter;
 use Reinfi\DependencyInjection\Test\Service\Service1;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Attribute
- */
 final class InjectFilterTest extends TestCase
 {
     #[DataProvider('getAttributeValues')]

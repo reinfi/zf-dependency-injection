@@ -10,16 +10,13 @@ use ReflectionParameter;
 use Reinfi\DependencyInjection\Injection\InjectionInterface;
 use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\BuildInTypeWithDefaultResolver;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\AutoWiring\Resolver
- */
 final class BuildInTypeWithDefaultResolverTest extends TestCase
 {
     public function testItReturnsInjectionInterface(): void
     {
         $buildInTypeWithDefaultResolver = new BuildInTypeWithDefaultResolver();
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('isBuiltin')->willReturn(true);
 
         $parameter = $this->createMock(ReflectionParameter::class);
@@ -38,7 +35,7 @@ final class BuildInTypeWithDefaultResolverTest extends TestCase
     {
         $buildInTypeWithDefaultResolver = new BuildInTypeWithDefaultResolver();
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn(null);
 
         $injection = $buildInTypeWithDefaultResolver->resolve($parameter);
@@ -50,10 +47,10 @@ final class BuildInTypeWithDefaultResolverTest extends TestCase
     {
         $buildInTypeWithDefaultResolver = new BuildInTypeWithDefaultResolver();
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('isBuiltin')->willReturn(false);
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('hasType')->willReturn(true);
         $parameter->method('getType')->willReturn($type);
 
@@ -66,10 +63,10 @@ final class BuildInTypeWithDefaultResolverTest extends TestCase
     {
         $buildInTypeWithDefaultResolver = new BuildInTypeWithDefaultResolver();
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('isBuiltin')->willReturn(true);
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
         $parameter->method('isDefaultValueAvailable')->willReturn(false);
 

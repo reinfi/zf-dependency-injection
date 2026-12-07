@@ -9,9 +9,6 @@ use Reinfi\DependencyInjection\Injection\InjectionInterface;
 use Reinfi\DependencyInjection\Service\AutoWiring\ResolverServiceInterface;
 use Reinfi\DependencyInjection\Traits\CacheKeyTrait;
 
-/**
- * @package Reinfi\DependencyInjection\Service
- */
 class AutoWiringService
 {
     use CacheKeyTrait;

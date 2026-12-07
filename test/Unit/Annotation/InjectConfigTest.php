@@ -11,9 +11,6 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Annotation\InjectConfig;
 use Reinfi\DependencyInjection\Service\ConfigService;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Annotation
- */
 final class InjectConfigTest extends TestCase
 {
     public function testItCallsConfigServiceFromContainerWithValue(): void

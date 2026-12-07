@@ -19,10 +19,10 @@ final class AbstractInjectPluginManagerTest extends TestCase
 
         $noPluginManagerAttribute = new NoPluginManagerAttribute(Service1::class);
 
-        $noPluginManagerClass = $this->createMock(Service2::class);
+        $noPluginManagerClass = $this->createStub(Service2::class);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with('NOT-A-PLUGIN-MANAGER')
             ->willReturn($noPluginManagerClass);
 

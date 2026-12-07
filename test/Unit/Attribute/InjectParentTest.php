@@ -10,9 +10,6 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Attribute\InjectParent;
 use Reinfi\DependencyInjection\Service\InjectionService;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Attribute
- */
 final class InjectParentTest extends TestCase
 {
     public function testItCallsContainerWithValue(): void
@@ -20,7 +17,7 @@ final class InjectParentTest extends TestCase
         $injectParent = new InjectParent(InjectionService::class);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with(InjectionService::class)
             ->willReturn(true);
 
@@ -32,11 +29,11 @@ final class InjectParentTest extends TestCase
         $injectParent = new InjectParent(InjectionService::class);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with(InjectionService::class)
             ->willReturn(true);
 
-        $pluginManager = $this->createMock(AbstractPluginManager::class);
+        $pluginManager = $this->createStub(AbstractPluginManager::class);
         $pluginManager->method('getServiceLocator')
             ->willReturn($container);
 

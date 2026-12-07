@@ -16,9 +16,6 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Command
- */
 class CacheWarmupCommand extends Command
 {
     use WarmupTrait;

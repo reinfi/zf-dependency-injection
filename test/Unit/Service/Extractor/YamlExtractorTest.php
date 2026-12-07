@@ -14,9 +14,6 @@ use Reinfi\DependencyInjection\Test\Service\Service2;
 use Reinfi\DependencyInjection\Test\Service\ServiceAnnotation;
 use Symfony\Component\Yaml\Yaml;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Test\Unit\Service\Extractor
- */
 final class YamlExtractorTest extends TestCase
 {
     public function testItShouldReturnEmptyArrayForPropertyInjections(): void

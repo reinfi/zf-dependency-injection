@@ -15,9 +15,6 @@ use Reinfi\DependencyInjection\Test\Service\Service1;
 use Reinfi\DependencyInjection\Test\Service\Service2;
 use Reinfi\DependencyInjection\Test\Service\Service3;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Factory
- */
 final class InjectionFactoryTest extends TestCase
 {
     public function testItCreatesServiceWithInjections(): void
@@ -113,7 +110,7 @@ final class InjectionFactoryTest extends TestCase
     {
         $this->expectException(InvalidServiceException::class);
 
-        $container = $this->createMock(ServiceLocatorInterface::class);
+        $container = $this->createStub(ServiceLocatorInterface::class);
 
         $injectionFactory = new InjectionFactory();
 

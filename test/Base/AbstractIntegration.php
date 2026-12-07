@@ -14,9 +14,6 @@ use Reinfi\DependencyInjection\Annotation\InjectConfig;
 use Reinfi\DependencyInjection\Annotation\InjectConstant;
 use Reinfi\DependencyInjection\Annotation\InjectParent;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Integration
- */
 abstract class AbstractIntegration extends TestCase
 {
     public static function setUpBeforeClass(): void

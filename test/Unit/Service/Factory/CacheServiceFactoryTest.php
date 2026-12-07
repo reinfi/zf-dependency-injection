@@ -11,9 +11,6 @@ use Reinfi\DependencyInjection\Service\Cache\Memory;
 use Reinfi\DependencyInjection\Service\CacheService;
 use Reinfi\DependencyInjection\Service\Factory\CacheServiceFactory;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\Factory
- */
 final class CacheServiceFactoryTest extends TestCase
 {
     public function testItInstancesCacheServiceWithoutConfig(): void
@@ -42,7 +39,7 @@ final class CacheServiceFactoryTest extends TestCase
 
         $container->expects($this->exactly(2))
             ->method('get')
-            ->willReturnCallback(function ($service): array|Memory|null {
+            ->willReturnCallback(function (string $service): array|Memory|null {
                 if ($service === ModuleConfig::class) {
                     return [
                         'cache' => Memory::class,

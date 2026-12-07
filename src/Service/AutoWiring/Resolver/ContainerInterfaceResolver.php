@@ -12,9 +12,6 @@ use ReflectionParameter;
 use Reinfi\DependencyInjection\Injection\AutoWiringContainer;
 use Reinfi\DependencyInjection\Injection\InjectionInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Service\AutoWiring\Resolver
- */
 class ContainerInterfaceResolver implements ResolverInterface
 {
     public function resolve(ReflectionParameter $reflectionParameter): ?InjectionInterface

@@ -13,19 +13,16 @@ use Reinfi\DependencyInjection\Injection\AutoWiring;
 use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\ResponseResolver;
 use Reinfi\DependencyInjection\Test\Service\Service1;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\AutoWiring\Resolver
- */
 final class ResponseResolverTest extends TestCase
 {
     public function testItReturnsInjectionInterfaceForResponseInterface(): void
     {
         $responseResolver = new ResponseResolver();
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')->willReturn(ResponseInterface::class);
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
 
         $injection = $responseResolver->resolve($parameter);
@@ -37,10 +34,10 @@ final class ResponseResolverTest extends TestCase
     {
         $responseResolver = new ResponseResolver();
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')->willReturn(Response::class);
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
 
         $injection = $responseResolver->resolve($parameter);
@@ -52,10 +49,10 @@ final class ResponseResolverTest extends TestCase
     {
         $responseResolver = new ResponseResolver();
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')->willReturn(Service1::class);
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
 
         self::assertNull($responseResolver->resolve($parameter), 'return value should be null if not found');
@@ -65,10 +62,10 @@ final class ResponseResolverTest extends TestCase
     {
         $responseResolver = new ResponseResolver();
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')->willReturn('ServiceWhichDoesNotExists');
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
 
         self::assertNull($responseResolver->resolve($parameter), 'return value should be null if not found');
@@ -78,7 +75,7 @@ final class ResponseResolverTest extends TestCase
     {
         $responseResolver = new ResponseResolver();
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn(null);
 
         self::assertNull($responseResolver->resolve($parameter), 'return value should be null if not found');

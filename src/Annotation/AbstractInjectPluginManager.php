@@ -8,9 +8,6 @@ use Laminas\ServiceManager\AbstractPluginManager;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Exception\InjectionNotPossibleException;
 
-/**
- * @package Reinfi\DependencyInjection\Annotation
- */
 abstract class AbstractInjectPluginManager extends AbstractAnnotation
 {
     public const string PLUGIN_MANAGER = '';

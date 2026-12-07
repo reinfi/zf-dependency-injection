@@ -23,9 +23,6 @@ use Reinfi\DependencyInjection\Test\Service\Service1;
 use Reinfi\DependencyInjection\Test\Service\ServiceInterface;
 use Reinfi\DependencyInjection\Test\Service\ServiceWithInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\AutoWiring\Resolver
- */
 final class PluginManagerResolverTest extends TestCase
 {
     #[DataProvider('getPluginManagerData')]
@@ -34,21 +31,21 @@ final class PluginManagerResolverTest extends TestCase
         string $pluginManager
     ): void {
         $pluginManagerClass = $this->createMock(ContainerInterface::class);
-        $pluginManagerClass->method('has')
+        $pluginManagerClass->expects($this->atLeastOnce())->method('has')
             ->with($serviceClass)
             ->willReturn(true);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with($pluginManager)
             ->willReturn($pluginManagerClass);
 
         $pluginManagerResolver = new PluginManagerResolver($container);
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')
             ->willReturn($serviceClass);
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')
             ->willReturn($type);
 
@@ -61,21 +58,21 @@ final class PluginManagerResolverTest extends TestCase
     public function testItReturnsServiceAndPluginManager(string $serviceClass, string $pluginManager): void
     {
         $pluginManagerClass = $this->createMock(ContainerInterface::class);
-        $pluginManagerClass->method('has')
+        $pluginManagerClass->expects($this->atLeastOnce())->method('has')
             ->with($serviceClass)
             ->willReturn(true);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with($pluginManager)
             ->willReturn($pluginManagerClass);
 
         $pluginManagerResolver = new PluginManagerResolver($container);
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')
             ->willReturn($serviceClass);
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')
             ->willReturn($type);
 
@@ -85,12 +82,10 @@ final class PluginManagerResolverTest extends TestCase
 
         $reflectionClass = new ReflectionClass($injection);
         $property = $reflectionClass->getProperty('serviceName');
-        $property->setAccessible(true);
 
         self::assertEquals($serviceClass, $property->getValue($injection));
 
         $property = $reflectionClass->getProperty('pluginManager');
-        $property->setAccessible(true);
 
         self::assertEquals($pluginManager, $property->getValue($injection));
     }
@@ -100,20 +95,20 @@ final class PluginManagerResolverTest extends TestCase
         PluginManagerResolver::addMapping(ServiceInterface::class, 'InjectionManager');
 
         $pluginManagerClass = $this->createMock(ContainerInterface::class);
-        $pluginManagerClass->method('has')
+        $pluginManagerClass->expects($this->atLeastOnce())->method('has')
             ->with(ServiceWithInterface::class)
             ->willReturn(true);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with('InjectionManager')
             ->willReturn($pluginManagerClass);
         $pluginManagerResolver = new PluginManagerResolver($container);
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')
             ->willReturn(ServiceWithInterface::class);
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')
             ->willReturn($type);
 
@@ -123,20 +118,19 @@ final class PluginManagerResolverTest extends TestCase
 
         $reflectionClass = new ReflectionClass($injection);
         $reflectionProperty = $reflectionClass->getProperty('pluginManager');
-        $reflectionProperty->setAccessible(true);
 
         self::assertEquals('InjectionManager', $reflectionProperty->getValue($injection));
     }
 
     public function testItReturnsNullIfNoPluginManagerFound(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
         $pluginManagerResolver = new PluginManagerResolver($container);
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')
             ->willReturn(Service1::class);
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')
             ->willReturn($type);
 
@@ -145,11 +139,11 @@ final class PluginManagerResolverTest extends TestCase
 
     public function testItReturnsNullIfParameterHasNoType(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $pluginManagerResolver = new PluginManagerResolver($container);
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')
             ->willReturn(null);
 

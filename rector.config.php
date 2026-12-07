@@ -11,8 +11,6 @@ use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
 use Rector\Php84\Rector\Param\ExplicitNullableParamTypeRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitSelfCallRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
-use Rector\PHPUnit\CodeQuality\Rector\Class_\RemoveDataProviderParamKeysRector;
-use Rector\PHPUnit\Set\PHPUnitSetList;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -28,21 +26,18 @@ return RectorConfig::configure()
         typeDeclarations: true,
         privatization: true,
         naming: true,
-        instanceOf: true,
-        earlyReturn: true,
-        strictBooleans: true,
         rectorPreset: true,
         phpunitCodeQuality: true,
         doctrineCodeQuality: true,
         symfonyCodeQuality: true,
         symfonyConfigs: true,
     )
+    ->withComposerBased(
+        phpunit: true,
+    )
     ->withAttributesSets(
         all: true,
     )
-    ->withSets([
-        PHPUnitSetList::PHPUNIT_120,
-    ])
     ->withImportNames(
         removeUnusedImports: true,
     )
@@ -51,8 +46,7 @@ return RectorConfig::configure()
         StringClassNameToClassConstantRector::class,
     ])
     ->withSkip([
-        RemoveDataProviderParamKeysRector::class => [__DIR__ . '/test'],
-        RemoveEmptyClassMethodRector::class => [ __DIR__ . '/test'],
+        RemoveEmptyClassMethodRector::class => [__DIR__ . '/test'],
         RemoveUnusedConstructorParamRector::class => [__DIR__ . '/test'],
         RemoveUnusedPromotedPropertyRector::class => [__DIR__ . '/test'],
         RemoveUnusedVariableAssignRector::class => [__DIR__ . '/test'],

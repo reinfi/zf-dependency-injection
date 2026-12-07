@@ -6,9 +6,6 @@ namespace Reinfi\DependencyInjection\Service;
 
 use Reinfi\DependencyInjection\Exception\ConfigPathNotFoundException;
 
-/**
- * @package Reinfi\DependencyInjection\Service
- */
 class ConfigService
 {
     public function __construct(

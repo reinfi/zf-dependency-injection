@@ -6,9 +6,6 @@ namespace Reinfi\DependencyInjection\Service\AutoWiring;
 
 use Reinfi\DependencyInjection\Injection\InjectionInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Service\AutoWiring
- */
 interface ResolverServiceInterface
 {
     /**

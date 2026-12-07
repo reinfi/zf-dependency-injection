@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Reinfi\DependencyInjection\Service\AutoWiring;
 
 use ReflectionClass;
+use ReflectionMethod;
 use ReflectionNamedType;
 use ReflectionParameter;
 use Reinfi\DependencyInjection\Exception\AutoWiringNotPossibleException;
@@ -13,9 +14,6 @@ use Reinfi\DependencyInjection\Injection\Value;
 use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\ResolverInterface;
 use Throwable;
 
-/**
- * @package Reinfi\DependencyInjection\Service\AutoWiring
- */
 class ResolverService implements ResolverServiceInterface
 {
     /**
@@ -37,7 +35,7 @@ class ResolverService implements ResolverServiceInterface
 
         $constructor = $reflectionClass->getConstructor();
 
-        if ($constructor === null) {
+        if (! $constructor instanceof ReflectionMethod) {
             return [];
         }
 

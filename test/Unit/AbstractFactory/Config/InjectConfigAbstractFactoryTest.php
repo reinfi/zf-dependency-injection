@@ -9,16 +9,13 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\AbstractFactory\Config\InjectConfigAbstractFactory;
 use Reinfi\DependencyInjection\Service\ConfigService;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\AbstractFactory\Config
- */
 final class InjectConfigAbstractFactoryTest extends TestCase
 {
     public function testItCanCreateServiceWithConfigPattern(): void
     {
         $injectConfigAbstractFactory = new InjectConfigAbstractFactory();
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         self::assertTrue(
             $injectConfigAbstractFactory->canCreate($container, 'Config.reinfi.di.test'),
@@ -30,7 +27,7 @@ final class InjectConfigAbstractFactoryTest extends TestCase
     {
         $injectConfigAbstractFactory = new InjectConfigAbstractFactory();
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         self::assertFalse(
             $injectConfigAbstractFactory->canCreate($container, 'service.reinfi.di.test'),
@@ -49,7 +46,7 @@ final class InjectConfigAbstractFactoryTest extends TestCase
             ->willReturn(true);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with(ConfigService::class)
             ->willReturn($configService);
 

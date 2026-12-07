@@ -9,9 +9,6 @@ use Doctrine\ORM\EntityRepository;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Exception\AutoWiringNotPossibleException;
 
-/**
- * @package Reinfi\DependencyInjection\Attribute
- */
 #[Attribute(Attribute::TARGET_METHOD | Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class InjectDoctrineRepository extends AbstractAttribute
 {

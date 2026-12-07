@@ -6,8 +6,6 @@ namespace Reinfi\DependencyInjection\Test\Service;
 
 /**
  * Does not implement InjectionInterface.
- *
- * @package Reinfi\DependencyInjection\Test\Service
  */
 class BadInjectionClass
 {

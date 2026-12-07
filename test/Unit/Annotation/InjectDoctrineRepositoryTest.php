@@ -13,9 +13,6 @@ use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Annotation\InjectDoctrineRepository;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Annotation
- */
 final class InjectDoctrineRepositoryTest extends TestCase
 {
     #[DataProvider('getAnnotationValuesWithoutEntityManager')]
@@ -23,7 +20,7 @@ final class InjectDoctrineRepositoryTest extends TestCase
     {
         $injectDoctrineRepository = new InjectDoctrineRepository($values);
 
-        $mockObject = $this->createMock($repositoryClass);
+        $mockObject = $this->createStub($repositoryClass);
 
         $entityManager = $this->createMock(EntityManager::class);
         $entityManager->expects($this->once())
@@ -52,7 +49,7 @@ final class InjectDoctrineRepositoryTest extends TestCase
     ): void {
         $injectDoctrineRepository = new InjectDoctrineRepository($values);
 
-        $mockObject = $this->createMock($repositoryClass);
+        $mockObject = $this->createStub($repositoryClass);
 
         $entityManager = $this->createMock(EntityManager::class);
         $entityManager->expects($this->once())
@@ -75,14 +72,14 @@ final class InjectDoctrineRepositoryTest extends TestCase
 
     /**
      * use PHPUnit\Framework\Attributes\DataProvider;
-    #[DataProvider getAnnotationValuesWithoutEntityManager
+     * #[DataProvider getAnnotationValuesWithoutEntityManager
      */
     #[DataProvider('getAnnotationValuesWithoutEntityManager')]
     public function testItGetsRepositoryFromPluginManager(array $values, string $repositoryClass): void
     {
         $injectDoctrineRepository = new InjectDoctrineRepository($values);
 
-        $mockObject = $this->createMock($repositoryClass);
+        $mockObject = $this->createStub($repositoryClass);
 
         $entityManager = $this->createMock(EntityManager::class);
         $entityManager->expects($this->once())

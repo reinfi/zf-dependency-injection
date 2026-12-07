@@ -11,20 +11,17 @@ use Reinfi\DependencyInjection\Exception\AutoWiringNotPossibleException;
 use Reinfi\DependencyInjection\Injection\AutoWiring;
 use Reinfi\DependencyInjection\Test\Service\Service1;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Injection
- */
 final class AutoWiringTest extends TestCase
 {
     public function testItReturnsServiceFromContainer(): void
     {
-        $service1 = $this->createMock(Service1::class);
+        $service1 = $this->createStub(Service1::class);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('has')
+        $container->expects($this->atLeastOnce())->method('has')
             ->with(Service1::class)
             ->willReturn(true);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with(Service1::class)
             ->willReturn($service1);
 
@@ -35,18 +32,18 @@ final class AutoWiringTest extends TestCase
 
     public function testItReturnsServiceFromParentLocator(): void
     {
-        $service1 = $this->createMock(Service1::class);
+        $service1 = $this->createStub(Service1::class);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('has')
+        $container->expects($this->atLeastOnce())->method('has')
             ->with(Service1::class)
             ->willReturn(true);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with(Service1::class)
             ->willReturn($service1);
 
         $pluginManager = $this->createMock(AbstractPluginManager::class);
-        $pluginManager->method('has')
+        $pluginManager->expects($this->atLeastOnce())->method('has')
             ->with(Service1::class)
             ->willReturn(false);
         $pluginManager->method('getServiceLocator')
@@ -62,7 +59,7 @@ final class AutoWiringTest extends TestCase
         $this->expectException(AutoWiringNotPossibleException::class);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('has')
+        $container->expects($this->atLeastOnce())->method('has')
             ->with(Service1::class)
             ->willReturn(false);
 

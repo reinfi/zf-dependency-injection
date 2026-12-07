@@ -10,9 +10,6 @@ use ReflectionMethod;
 use ReflectionProperty;
 use Reinfi\DependencyInjection\Annotation\AnnotationInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Service\Extractor
- */
 class AnnotationExtractor implements ExtractorInterface
 {
     public function __construct(
@@ -45,6 +42,6 @@ class AnnotationExtractor implements ExtractorInterface
 
         $injections = $this->annotationReader->getMethodAnnotations(new ReflectionMethod($className, '__construct'));
 
-        return array_filter($injections, fn ($annotation): bool => $annotation instanceof AnnotationInterface);
+        return array_filter($injections, fn (object $annotation): bool => $annotation instanceof AnnotationInterface);
     }
 }

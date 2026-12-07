@@ -8,9 +8,6 @@ use Laminas\ServiceManager\Factory\AbstractFactoryInterface;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Service\ConfigService;
 
-/**
- * @package Reinfi\DependencyInjection\AbstractFactory\Config
- */
 class InjectConfigAbstractFactory implements AbstractFactoryInterface
 {
     private const string MATCH_PATTERN = '/^Config\.(.*)$/';

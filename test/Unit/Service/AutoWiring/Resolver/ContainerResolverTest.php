@@ -13,9 +13,6 @@ use Reinfi\DependencyInjection\Injection\InjectionInterface;
 use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\ContainerResolver;
 use Reinfi\DependencyInjection\Test\Service\Service1;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\AutoWiring\Resolver
- */
 final class ContainerResolverTest extends TestCase
 {
     public function testItReturnsInjectionInterface(): void
@@ -28,9 +25,9 @@ final class ContainerResolverTest extends TestCase
 
         $containerResolver = new ContainerResolver($container);
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')->willReturn(Service1::class);
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
 
         $injection = $containerResolver->resolve($parameter);
@@ -48,16 +45,16 @@ final class ContainerResolverTest extends TestCase
 
         $containerResolver = new ContainerResolver($container);
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')->willReturn(Service1::class);
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
 
         $injection = $containerResolver->resolve($parameter);
 
         $reflectionClass = new ReflectionClass($injection);
         $reflectionProperty = $reflectionClass->getProperty('serviceName');
-        $reflectionProperty->setAccessible(true);
+        self::assertInstanceOf(InjectionInterface::class, $injection);
 
         self::assertEquals(Service1::class, $reflectionProperty->getValue($injection));
     }
@@ -72,9 +69,9 @@ final class ContainerResolverTest extends TestCase
 
         $containerResolver = new ContainerResolver($container);
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')->willReturn(Service1::class);
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
 
         $injection = $containerResolver->resolve($parameter);
@@ -84,11 +81,11 @@ final class ContainerResolverTest extends TestCase
 
     public function testItReturnsNullIfParameterHasNoType(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $containerResolver = new ContainerResolver($container);
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn(null);
 
         $injection = $containerResolver->resolve($parameter);

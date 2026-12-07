@@ -12,9 +12,6 @@ use Reinfi\DependencyInjection\Service\Extractor\AttributeExtractor;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorChain;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Service\Extractor\Factory
- */
 class ExtractorFactory
 {
     public function __invoke(ContainerInterface $container): ExtractorInterface

@@ -7,9 +7,6 @@ namespace Reinfi\DependencyInjection\Service\Factory;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Service\ConfigService;
 
-/**
- * @package Reinfi\DependencyInjection\Service\Factory
- */
 class ConfigServiceFactory
 {
     public function __invoke(ContainerInterface $container): ConfigService

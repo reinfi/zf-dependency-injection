@@ -6,9 +6,6 @@ namespace Reinfi\DependencyInjection\Exception;
 
 use Exception;
 
-/**
- * @package Reinfi\DependencyInjection\Exception
- */
 class ConfigPathNotFoundException extends Exception
 {
 }
