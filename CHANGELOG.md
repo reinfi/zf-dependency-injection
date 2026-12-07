@@ -1,4 +1,7 @@
 ## Changelog
+### unreleased
+- PHPUnit upgraded to 13, mocks without expectations converted to stubs
+
 ### v7.1.0
 - added rector set to upgrade from annotations to attributes
 ### v7.0.0
