@@ -70,6 +70,7 @@ final class InjectConfigTest extends TestCase
             ->with(ConfigService::class)
             ->willReturn($configService);
 
+        $this->expectUserDeprecationMessageMatches('/deprecated and will be removed in version 9\.0\.0/');
         self::assertEquals([true], $injectConfig($container), 'Invoke should return array containing true');
     }
 }
