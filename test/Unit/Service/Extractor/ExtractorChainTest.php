@@ -12,7 +12,7 @@ use Reinfi\DependencyInjection\Test\Service\Service1;
 
 final class ExtractorChainTest extends TestCase
 {
-    public function testItCallExtractorsForPropertyAnnotations(): void
+    public function testItCallExtractorsForPropertyAttributes(): void
     {
         $extractor1 = $this->createMock(ExtractorInterface::class);
         $extractor2 = $this->createMock(ExtractorInterface::class);

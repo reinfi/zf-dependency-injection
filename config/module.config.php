@@ -24,10 +24,8 @@ use Reinfi\DependencyInjection\Service\AutoWiring\ResolverService;
 use Reinfi\DependencyInjection\Service\AutoWiringService;
 use Reinfi\DependencyInjection\Service\CacheService;
 use Reinfi\DependencyInjection\Service\ConfigService;
-use Reinfi\DependencyInjection\Service\Extractor\AnnotationExtractor;
 use Reinfi\DependencyInjection\Service\Extractor\AttributeExtractor;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorInterface;
-use Reinfi\DependencyInjection\Service\Extractor\Factory\AnnotationExtractorFactory;
 use Reinfi\DependencyInjection\Service\Extractor\Factory\ExtractorFactory;
 use Reinfi\DependencyInjection\Service\Factory\AutoWiringServiceFactory;
 use Reinfi\DependencyInjection\Service\Factory\CacheServiceFactory;
@@ -39,7 +37,6 @@ return [
     'service_manager' => [
         'factories' => [
             ModuleConfig::class => ModuleConfigFactory::class,
-            AnnotationExtractor::class => AnnotationExtractorFactory::class,
             AttributeExtractor::class => InvokableFactory::class,
             InjectionService::class => InjectionServiceFactory::class,
             CacheService::class => CacheServiceFactory::class,

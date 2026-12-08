@@ -36,7 +36,6 @@
         }
     },
     "suggest": {
-        "doctrine/annotations": "To use annotation injections (deprecated, use attributes instead)",
         "symfony/console": "To use console warmup command script"
     },
     "require-dev": {
@@ -56,7 +55,6 @@
         "laminas/laminas-inputfilter": "^2.31",
         "bnf/phpstan-psr-container": "^1.1",
         "symplify/easy-coding-standard": "^13.0",
-        "doctrine/annotations": "^2.0",
         "laminas/laminas-translator": "^1.1",
         "rector/rector": "^2.0"
     },
