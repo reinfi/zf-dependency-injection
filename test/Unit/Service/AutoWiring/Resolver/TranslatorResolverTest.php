@@ -15,9 +15,6 @@ use ReflectionParameter;
 use Reinfi\DependencyInjection\Injection\AutoWiring;
 use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\TranslatorResolver;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\AutoWiring\Resolver
- */
 final class TranslatorResolverTest extends TestCase
 {
     #[DataProvider('containerHasCallsProvider')]
@@ -27,13 +24,13 @@ final class TranslatorResolverTest extends TestCase
 
         $container->expects($this->exactly(count($containerHasCalls)))
             ->method('has')
-            ->willReturnCallback(fn ($serviceName) => $containerHasCalls[$serviceName] ?? false);
+            ->willReturnCallback(fn (string $serviceName) => $containerHasCalls[$serviceName] ?? false);
 
         $translatorResolver = new TranslatorResolver($container);
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')->willReturn(TranslatorInterface::class);
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
 
         $injection = $translatorResolver->resolve($parameter);
@@ -48,13 +45,13 @@ final class TranslatorResolverTest extends TestCase
 
         $container->expects($this->exactly(count($containerHasCalls)))
             ->method('has')
-            ->willReturnCallback(fn ($serviceName) => $containerHasCalls[$serviceName] ?? false);
+            ->willReturnCallback(fn (string $serviceName) => $containerHasCalls[$serviceName] ?? false);
 
         $translatorResolver = new TranslatorResolver($container);
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')->willReturn(Translator::class);
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
 
         $injection = $translatorResolver->resolve($parameter);
@@ -77,9 +74,9 @@ final class TranslatorResolverTest extends TestCase
 
         $translatorResolver = new TranslatorResolver($container);
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')->willReturn(Translator::class);
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
 
         self::assertNull($translatorResolver->resolve($parameter), 'return value should be null if not found');
@@ -94,7 +91,7 @@ final class TranslatorResolverTest extends TestCase
 
         $translatorResolver = new TranslatorResolver($container);
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn(null);
 
         self::assertNull(
@@ -105,13 +102,13 @@ final class TranslatorResolverTest extends TestCase
 
     public function testItReturnsNullIfNoTranslatorInterface(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $translatorResolver = new TranslatorResolver($container);
 
-        $type = $this->createMock(ReflectionNamedType::class);
+        $type = $this->createStub(ReflectionNamedType::class);
         $type->method('getName')->willReturn('');
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn($type);
 
         self::assertNull($translatorResolver->resolve($parameter), 'return value should be null if not found');
@@ -119,11 +116,11 @@ final class TranslatorResolverTest extends TestCase
 
     public function testItReturnsNullIfParameterHasNoType(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $translatorResolver = new TranslatorResolver($container);
 
-        $parameter = $this->createMock(ReflectionParameter::class);
+        $parameter = $this->createStub(ReflectionParameter::class);
         $parameter->method('getType')->willReturn(null);
 
         self::assertNull($translatorResolver->resolve($parameter), 'return value should be null if not found');

@@ -12,14 +12,11 @@ use Reinfi\DependencyInjection\Annotation\AnnotationInterface;
 use Reinfi\DependencyInjection\Service\Extractor\AnnotationExtractor;
 use Reinfi\DependencyInjection\Test\Service\ServiceAnnotation;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\Extractor
- */
 final class AnnotationExtractorTest extends TestCase
 {
     public function testItResolvesPropertyAnnotations(): void
     {
-        $annotation = $this->createMock(AnnotationInterface::class);
+        $annotation = $this->createStub(AnnotationInterface::class);
 
         $reader = $this->createMock(AnnotationReader::class);
         $reader->expects($this->exactly(3))
@@ -37,7 +34,7 @@ final class AnnotationExtractorTest extends TestCase
 
     public function testItResolvesConstructorAnnotations(): void
     {
-        $annotation = $this->createMock(AnnotationInterface::class);
+        $annotation = $this->createStub(AnnotationInterface::class);
 
         $reader = $this->createMock(AnnotationReader::class);
         $reader->expects($this->once())

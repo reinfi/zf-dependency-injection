@@ -11,9 +11,6 @@ use Reinfi\DependencyInjection\Config\ModuleConfig;
 use Reinfi\DependencyInjection\Service\Cache\Memory;
 use Reinfi\DependencyInjection\Service\CacheService;
 
-/**
- * @package Reinfi\DependencyInjection\Service\Factory
- */
 class CacheServiceFactory
 {
     public function __invoke(ContainerInterface $container): CacheService

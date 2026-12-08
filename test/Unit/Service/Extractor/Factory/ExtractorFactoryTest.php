@@ -16,9 +16,6 @@ use Reinfi\DependencyInjection\Service\Extractor\ExtractorInterface;
 use Reinfi\DependencyInjection\Service\Extractor\Factory\ExtractorFactory;
 use Reinfi\DependencyInjection\Service\Extractor\YamlExtractor;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\Extractor\Factory
- */
 final class ExtractorFactoryTest extends TestCase
 {
     public function testItReturnsExtractorDefinedInConfig(): void
@@ -27,10 +24,10 @@ final class ExtractorFactoryTest extends TestCase
             'extractor' => YamlExtractor::class,
         ]);
 
-        $yamlExtractor = $this->createMock(YamlExtractor::class);
-        $annotationExtractor = $this->createMock(AnnotationExtractor::class);
-        $attributeExtractor = $this->createMock(AttributeExtractor::class);
-        $container = $this->createMock(ContainerInterface::class);
+        $yamlExtractor = $this->createStub(YamlExtractor::class);
+        $annotationExtractor = $this->createStub(AnnotationExtractor::class);
+        $attributeExtractor = $this->createStub(AttributeExtractor::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $container->method('get')
             ->willReturnCallback(fn (string $service): mixed => match ($service) {
@@ -49,11 +46,10 @@ final class ExtractorFactoryTest extends TestCase
 
         $reflectionClass = new ReflectionClass($extractor);
         $reflectionProperty = $reflectionClass->getProperty('chain');
-        $reflectionProperty->setAccessible(true);
 
         $chain = $reflectionProperty->getValue($extractor);
 
-        self::assertTrue(is_array($chain));
+        self::assertIsArray($chain);
 
         self::assertCount(3, $chain);
 
@@ -66,10 +62,10 @@ final class ExtractorFactoryTest extends TestCase
             'extractor' => [YamlExtractor::class],
         ]);
 
-        $yamlExtractor = $this->createMock(YamlExtractor::class);
-        $annotationExtractor = $this->createMock(AnnotationExtractor::class);
-        $attributeExtractor = $this->createMock(AttributeExtractor::class);
-        $container = $this->createMock(ContainerInterface::class);
+        $yamlExtractor = $this->createStub(YamlExtractor::class);
+        $annotationExtractor = $this->createStub(AnnotationExtractor::class);
+        $attributeExtractor = $this->createStub(AttributeExtractor::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $container->method('get')
             ->willReturnCallback(fn (string $service): mixed => match ($service) {
@@ -88,11 +84,10 @@ final class ExtractorFactoryTest extends TestCase
 
         $reflectionClass = new ReflectionClass($extractor);
         $reflectionProperty = $reflectionClass->getProperty('chain');
-        $reflectionProperty->setAccessible(true);
 
         $chain = $reflectionProperty->getValue($extractor);
 
-        self::assertTrue(is_array($chain));
+        self::assertIsArray($chain);
 
         self::assertCount(3, $chain);
 
@@ -103,9 +98,9 @@ final class ExtractorFactoryTest extends TestCase
     {
         $moduleConfig = new Config([]);
 
-        $annotationExtractor = $this->createMock(AnnotationExtractor::class);
-        $attributeExtractor = $this->createMock(AttributeExtractor::class);
-        $container = $this->createMock(ContainerInterface::class);
+        $annotationExtractor = $this->createStub(AnnotationExtractor::class);
+        $attributeExtractor = $this->createStub(AttributeExtractor::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $container->method('get')
             ->willReturnCallback(fn (string $service): mixed => match ($service) {
@@ -123,11 +118,10 @@ final class ExtractorFactoryTest extends TestCase
 
         $reflectionClass = new ReflectionClass($extractor);
         $reflectionProperty = $reflectionClass->getProperty('chain');
-        $reflectionProperty->setAccessible(true);
 
         $chain = $reflectionProperty->getValue($extractor);
 
-        self::assertTrue(is_array($chain));
+        self::assertIsArray($chain);
 
         self::assertCount(2, $chain);
 

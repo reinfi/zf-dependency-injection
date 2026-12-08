@@ -9,14 +9,11 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\Factory\PluginManagerResolverFactory;
 use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\PluginManagerResolver;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\AutoWiring\Resolver\Factory
- */
 final class PluginManagerResolverFactoryTest extends TestCase
 {
     public function testItReturnsPluginManagerResolver(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $pluginManagerResolverFactory = new PluginManagerResolverFactory();
 

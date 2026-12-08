@@ -10,9 +10,6 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Config\Factory\ModuleConfigFactory;
 use Reinfi\DependencyInjection\Config\ModuleConfig;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Config\Factory
- */
 final class ModuleConfigFactoryTest extends TestCase
 {
     public function testItReturnsModuleConfig(): void

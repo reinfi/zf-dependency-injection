@@ -7,9 +7,6 @@ namespace Reinfi\DependencyInjection\Test\Unit;
 use PHPUnit\Framework\TestCase;
 use Reinfi\DependencyInjection\Module;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit
- */
 final class ModuleTest extends TestCase
 {
     public function testItReturnsConfig(): void

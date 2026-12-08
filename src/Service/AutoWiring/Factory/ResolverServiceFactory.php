@@ -15,9 +15,6 @@ use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\ResolverInterface;
 use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\ResponseResolver;
 use Reinfi\DependencyInjection\Service\AutoWiring\ResolverService;
 
-/**
- * @package Reinfi\DependencyInjection\Service\AutoWiring\Factory
- */
 class ResolverServiceFactory
 {
     public function __invoke(ContainerInterface $container): ResolverService

@@ -10,9 +10,6 @@ use Psr\SimpleCache\CacheInterface;
 use Reinfi\DependencyInjection\Service\CacheService;
 use stdClass;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service
- */
 final class CacheServiceTest extends TestCase
 {
     #[DataProvider('getMethodDataProvider')]

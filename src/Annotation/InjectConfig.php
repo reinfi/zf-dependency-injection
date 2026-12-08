@@ -9,7 +9,6 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Service\ConfigService;
 
 /**
- * @package Reinfi\DependencyInjection\Annotation
  * @deprecated 7.0.0 Use attributes from \Reinfi\DependencyInjection\Attribute namespace instead. Will be removed in 8.0.0.
  *
  * @Annotation

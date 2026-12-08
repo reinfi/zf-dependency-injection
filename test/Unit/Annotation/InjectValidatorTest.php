@@ -12,9 +12,6 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Annotation\InjectValidator;
 use Reinfi\DependencyInjection\Test\Service\Service1;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Annotation
- */
 final class InjectValidatorTest extends TestCase
 {
     #[DataProvider('getAnnotationValues')]

@@ -8,9 +8,6 @@ use Laminas\ServiceManager\AbstractPluginManager;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Service\AutoWiringService;
 
-/**
- * @package Reinfi\DependencyInjection\Factory
- */
 final class AutoWiringFactory extends AbstractFactory
 {
     /**

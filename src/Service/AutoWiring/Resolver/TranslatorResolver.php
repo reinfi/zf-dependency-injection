@@ -11,9 +11,6 @@ use ReflectionParameter;
 use Reinfi\DependencyInjection\Injection\AutoWiring;
 use Reinfi\DependencyInjection\Injection\InjectionInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Service\AutoWiring\Resolver
- */
 class TranslatorResolver implements ResolverInterface
 {
     /**

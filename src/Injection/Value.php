@@ -6,9 +6,6 @@ namespace Reinfi\DependencyInjection\Injection;
 
 use Psr\Container\ContainerInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Injection
- */
 class Value implements InjectionInterface
 {
     public function __construct(

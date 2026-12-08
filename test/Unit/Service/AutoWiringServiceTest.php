@@ -14,9 +14,6 @@ use Reinfi\DependencyInjection\Test\Service\Service1;
 use Reinfi\DependencyInjection\Test\Service\Service2;
 use Reinfi\DependencyInjection\Traits\CacheKeyTrait;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Test\Unit\Service
- */
 final class AutoWiringServiceTest extends TestCase
 {
     use CacheKeyTrait;
@@ -56,7 +53,7 @@ final class AutoWiringServiceTest extends TestCase
         $autoWiringService = new AutoWiringService($resolver, $cache);
 
         // Create a container mock
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $injections = $autoWiringService->resolveConstructorInjection($container, Service1::class, $options);
 
@@ -98,7 +95,7 @@ final class AutoWiringServiceTest extends TestCase
         $autoWiringService = new AutoWiringService($resolver, $cache);
 
         // Create a container mock
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $injections = $autoWiringService->resolveConstructorInjection($container, Service1::class);
 
@@ -110,7 +107,7 @@ final class AutoWiringServiceTest extends TestCase
         $cacheKey = $this->buildCacheKey(Service1::class);
 
         // Create a resolver mock (no expectations needed)
-        $resolver = $this->createMock(ResolverService::class);
+        $resolver = $this->createStub(ResolverService::class);
 
         // Create an injection mock
         $injection = $this->createMock(InjectionInterface::class);
@@ -134,7 +131,7 @@ final class AutoWiringServiceTest extends TestCase
         $autoWiringService = new AutoWiringService($resolver, $cache);
 
         // Create a container mock
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $injections = $autoWiringService->resolveConstructorInjection($container, Service1::class);
 
@@ -177,7 +174,7 @@ final class AutoWiringServiceTest extends TestCase
         $autoWiringService = new AutoWiringService($resolver, $cache);
 
         // Create a container mock
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $injections = $autoWiringService->resolveConstructorInjection($container, Service1::class, $options);
 
@@ -224,7 +221,7 @@ final class AutoWiringServiceTest extends TestCase
         $autoWiringService = new AutoWiringService($resolver, $cache);
 
         // Create container mock
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $injections = $autoWiringService->resolveConstructorInjection($container, Service1::class);
 
@@ -257,7 +254,7 @@ final class AutoWiringServiceTest extends TestCase
         $autoWiringService = new AutoWiringService($resolver, $cache);
 
         // Create a container mock
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $injections = $autoWiringService->resolveConstructorInjection($container, Service2::class);
 

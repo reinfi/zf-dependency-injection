@@ -8,9 +8,6 @@ use Laminas\ServiceManager\AbstractPluginManager;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Exception\AutoWiringNotPossibleException;
 
-/**
- * @package Reinfi\DependencyInjection\Injection
- */
 class AutoWiring implements InjectionInterface
 {
     public function __construct(

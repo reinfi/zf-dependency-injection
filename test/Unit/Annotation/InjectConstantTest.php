@@ -9,9 +9,6 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Annotation\InjectConstant;
 use Reinfi\DependencyInjection\Test\Service\Service2;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Annotation
- */
 final class InjectConstantTest extends TestCase
 {
     public function testItShouldConvertScalarTypes(): void
@@ -19,7 +16,7 @@ final class InjectConstantTest extends TestCase
         $injectConstant = new InjectConstant();
         $injectConstant->value = Service2::class . '::CONSTANT';
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         self::assertSame(Service2::CONSTANT, $injectConstant($container));
     }

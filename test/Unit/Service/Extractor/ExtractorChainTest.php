@@ -37,7 +37,7 @@ final class ExtractorChainTest extends TestCase
         $extractor1 = $this->createMock(ExtractorInterface::class);
         $extractor2 = $this->createMock(ExtractorInterface::class);
 
-        $injection = $this->createMock(InjectionInterface::class);
+        $injection = $this->createStub(InjectionInterface::class);
 
         $extractor1->expects($this->once())
             ->method('getPropertiesInjections')
@@ -77,7 +77,7 @@ final class ExtractorChainTest extends TestCase
         $extractor1 = $this->createMock(ExtractorInterface::class);
         $extractor2 = $this->createMock(ExtractorInterface::class);
 
-        $injection = $this->createMock(InjectionInterface::class);
+        $injection = $this->createStub(InjectionInterface::class);
 
         $extractor1->expects($this->once())
             ->method('getConstructorInjections')

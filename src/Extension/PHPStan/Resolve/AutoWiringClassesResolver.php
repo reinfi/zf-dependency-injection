@@ -23,9 +23,7 @@ class AutoWiringClassesResolver
 
     public function isAutowired(string $className): bool
     {
-        if ($this->autowiredClasses === null) {
-            $this->autowiredClasses = $this->findAutowiredClasses();
-        }
+        $this->autowiredClasses ??= $this->findAutowiredClasses();
 
         return in_array($className, $this->autowiredClasses, true);
     }

@@ -17,14 +17,11 @@ use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\ResponseResolver;
 use Reinfi\DependencyInjection\Service\AutoWiring\ResolverService;
 use Reinfi\DependencyInjection\Test\Service\Resolver\TestResolver;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\AutoWiring\Factory
- */
 final class ResolverServiceFactoryTest extends TestCase
 {
     public function testItCreatesResolverServiceWithDefaultResolvers(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $container->method('get')
             ->willReturnCallback(function (string $service): mixed {
@@ -33,12 +30,12 @@ final class ResolverServiceFactoryTest extends TestCase
                 }
 
                 return match ($service) {
-                    ContainerResolver::class => $this->createMock(ContainerResolver::class),
-                    PluginManagerResolver::class => $this->createMock(PluginManagerResolver::class),
-                    ContainerInterfaceResolver::class => $this->createMock(ContainerInterfaceResolver::class),
-                    RequestResolver::class => $this->createMock(RequestResolver::class),
-                    ResponseResolver::class => $this->createMock(ResponseResolver::class),
-                    BuildInTypeWithDefaultResolver::class => $this->createMock(BuildInTypeWithDefaultResolver::class),
+                    ContainerResolver::class => $this->createStub(ContainerResolver::class),
+                    PluginManagerResolver::class => $this->createStub(PluginManagerResolver::class),
+                    ContainerInterfaceResolver::class => $this->createStub(ContainerInterfaceResolver::class),
+                    RequestResolver::class => $this->createStub(RequestResolver::class),
+                    ResponseResolver::class => $this->createStub(ResponseResolver::class),
+                    BuildInTypeWithDefaultResolver::class => $this->createStub(BuildInTypeWithDefaultResolver::class),
                     default => null,
                 };
             });
@@ -54,7 +51,7 @@ final class ResolverServiceFactoryTest extends TestCase
 
     public function testItCreatesResolverServiceWithAdditionalResolvers(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $container->method('get')
             ->willReturnCallback(function (string $service): mixed {
@@ -65,13 +62,13 @@ final class ResolverServiceFactoryTest extends TestCase
                 }
 
                 return match ($service) {
-                    ContainerResolver::class => $this->createMock(ContainerResolver::class),
-                    PluginManagerResolver::class => $this->createMock(PluginManagerResolver::class),
-                    ContainerInterfaceResolver::class => $this->createMock(ContainerInterfaceResolver::class),
-                    RequestResolver::class => $this->createMock(RequestResolver::class),
-                    ResponseResolver::class => $this->createMock(ResponseResolver::class),
-                    BuildInTypeWithDefaultResolver::class => $this->createMock(BuildInTypeWithDefaultResolver::class),
-                    TestResolver::class => $this->createMock(TestResolver::class),
+                    ContainerResolver::class => $this->createStub(ContainerResolver::class),
+                    PluginManagerResolver::class => $this->createStub(PluginManagerResolver::class),
+                    ContainerInterfaceResolver::class => $this->createStub(ContainerInterfaceResolver::class),
+                    RequestResolver::class => $this->createStub(RequestResolver::class),
+                    ResponseResolver::class => $this->createStub(ResponseResolver::class),
+                    BuildInTypeWithDefaultResolver::class => $this->createStub(BuildInTypeWithDefaultResolver::class),
+                    TestResolver::class => $this->createStub(TestResolver::class),
                     default => null,
                 };
             });

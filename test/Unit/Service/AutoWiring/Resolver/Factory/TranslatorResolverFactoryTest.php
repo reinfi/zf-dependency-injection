@@ -9,14 +9,11 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\Factory\TranslatorResolverFactory;
 use Reinfi\DependencyInjection\Service\AutoWiring\Resolver\TranslatorResolver;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\AutoWiring\Resolver\Factory
- */
 final class TranslatorResolverFactoryTest extends TestCase
 {
     public function testItReturnsTranslatorResolver(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $translatorResolverFactory = new TranslatorResolverFactory();
 

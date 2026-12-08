@@ -9,9 +9,6 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Annotation\Inject;
 use Reinfi\DependencyInjection\Service\InjectionService;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Annotation
- */
 final class InjectTest extends TestCase
 {
     public function testItCallsContainerWithValue(): void

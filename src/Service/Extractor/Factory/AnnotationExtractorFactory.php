@@ -7,9 +7,6 @@ namespace Reinfi\DependencyInjection\Service\Extractor\Factory;
 use Doctrine\Common\Annotations\AnnotationReader;
 use Reinfi\DependencyInjection\Service\Extractor\AnnotationExtractor;
 
-/**
- * @package Reinfi\DependencyInjection\Service\Extractor\Factory
- */
 class AnnotationExtractorFactory
 {
     public function __invoke(): AnnotationExtractor

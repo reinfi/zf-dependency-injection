@@ -6,9 +6,6 @@ namespace Reinfi\DependencyInjection\Service\AutoWiring;
 
 use Psr\Container\ContainerInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Service\AutoWiring
- */
 class LazyResolverService implements ResolverServiceInterface
 {
     private ?ResolverServiceInterface $resolverService = null;

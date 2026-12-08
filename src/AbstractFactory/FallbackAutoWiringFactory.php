@@ -12,7 +12,6 @@ use Reinfi\DependencyInjection\Factory\AutoWiringFactory;
  * Note: Please DO NOT use this factory for everything.
  * If you're implementing new classes, please write a concrete factory.
  *
- * @package Reinfi\DependencyInjection\AbstractFactory
  * @codeCoverageIgnore
  */
 class FallbackAutoWiringFactory implements AbstractFactoryInterface

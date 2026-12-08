@@ -9,9 +9,6 @@ use Reinfi\DependencyInjection\Service\CacheService;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorInterface;
 use Reinfi\DependencyInjection\Service\InjectionService;
 
-/**
- * @package Reinfi\DependencyInjection\Service\Factory
- */
 class InjectionServiceFactory
 {
     public function __invoke(ContainerInterface $container): InjectionService

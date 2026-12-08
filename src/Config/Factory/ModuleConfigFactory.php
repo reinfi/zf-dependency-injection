@@ -8,9 +8,6 @@ use InvalidArgumentException;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Config\ModuleConfig;
 
-/**
- * @package Reinfi\DependencyInjection\Config\Factory
- */
 class ModuleConfigFactory
 {
     /**

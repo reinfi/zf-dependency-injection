@@ -9,14 +9,11 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Service\Extractor\AnnotationExtractor;
 use Reinfi\DependencyInjection\Service\Extractor\Factory\AnnotationExtractorFactory;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\Extractor\Factory
- */
 final class AnnotationExtractorFactoryTest extends TestCase
 {
     public function testItReturnsAnnotationExtractor(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $annotationExtractorFactory = new AnnotationExtractorFactory();
 

@@ -19,15 +19,12 @@ use Reinfi\DependencyInjection\Test\Service\Service2;
 use Reinfi\DependencyInjection\Test\Service\ServiceBuildInType;
 use Reinfi\DependencyInjection\Test\Service\ServiceNoTypeHint;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\AutoWiring
- */
 final class ResolverServiceTest extends TestCase
 {
     public function testItResolvesConstructorArguments(): void
     {
         $resolver = $this->createMock(ResolverInterface::class);
-        $resolver->method('resolve')
+        $resolver->expects($this->atLeastOnce())->method('resolve')
             ->with($this->isInstanceOf(ReflectionParameter::class))
             ->willReturn(new AutoWiring(Service2::class));
 
@@ -42,13 +39,13 @@ final class ResolverServiceTest extends TestCase
     public function testItResolvesConstructorArgumentsWithOptionsParameter(): void
     {
         $resolver = $this->createMock(ResolverInterface::class);
-        $resolver->method('resolve')
+        $resolver->expects($this->atLeastOnce())->method('resolve')
             ->with($this->isInstanceOf(ReflectionParameter::class))
             ->willReturn(new AutoWiring(Service2::class));
 
         $resolverService = new ResolverService([$resolver]);
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
         $injections = $resolverService->resolve(Service1::class, [
             'foo' => 'bar',
         ]);
@@ -60,7 +57,7 @@ final class ResolverServiceTest extends TestCase
 
     public function testItReturnsEmptyArrayIfNoConstructorArguments(): void
     {
-        $resolver = $this->createMock(ResolverInterface::class);
+        $resolver = $this->createStub(ResolverInterface::class);
 
         $resolverService = new ResolverService([$resolver]);
 
@@ -75,7 +72,7 @@ final class ResolverServiceTest extends TestCase
         $this->expectException(AutoWiringNotPossibleException::class);
 
         $resolver = $this->createMock(ResolverInterface::class);
-        $resolver->method('resolve')
+        $resolver->expects($this->atLeastOnce())->method('resolve')
             ->with($this->isInstanceOf(ReflectionParameter::class))
             ->willReturn(null);
 
@@ -90,7 +87,7 @@ final class ResolverServiceTest extends TestCase
         $this->expectExceptionMessage($serviceClass);
 
         $resolver = $this->createMock(ResolverInterface::class);
-        $resolver->method('resolve')
+        $resolver->expects($this->atLeastOnce())->method('resolve')
             ->with($this->isInstanceOf(ReflectionParameter::class))
             ->willReturn(null);
 

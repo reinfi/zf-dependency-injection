@@ -9,9 +9,6 @@ use ReflectionParameter;
 use Reinfi\DependencyInjection\Injection\InjectionInterface;
 use Reinfi\DependencyInjection\Injection\Value;
 
-/**
- * @package Reinfi\DependencyInjection\Service\AutoWiring\Resolver
- */
 class BuildInTypeWithDefaultResolver implements ResolverInterface
 {
     public function resolve(ReflectionParameter $reflectionParameter): ?InjectionInterface

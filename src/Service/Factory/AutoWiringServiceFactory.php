@@ -9,9 +9,6 @@ use Reinfi\DependencyInjection\Service\AutoWiring\LazyResolverService;
 use Reinfi\DependencyInjection\Service\AutoWiringService;
 use Reinfi\DependencyInjection\Service\CacheService;
 
-/**
- * @package Reinfi\DependencyInjection\Service\Factory
- */
 class AutoWiringServiceFactory
 {
     public function __invoke(ContainerInterface $container): AutoWiringService

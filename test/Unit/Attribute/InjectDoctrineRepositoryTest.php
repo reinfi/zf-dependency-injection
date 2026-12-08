@@ -15,9 +15,6 @@ use Reinfi\DependencyInjection\Attribute\InjectDoctrineRepository;
 use Reinfi\DependencyInjection\Exception\AutoWiringNotPossibleException;
 use Reinfi\DependencyInjection\Test\Service\Service2;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Attribute
- */
 final class InjectDoctrineRepositoryTest extends TestCase
 {
     #[DataProvider('getAttributeValuesWithoutEntityManager')]
@@ -25,7 +22,7 @@ final class InjectDoctrineRepositoryTest extends TestCase
     {
         $injectDoctrineRepository = new InjectDoctrineRepository(...array_values($values));
 
-        $mockObject = $this->createMock($repositoryClass);
+        $mockObject = $this->createStub($repositoryClass);
 
         $entityManager = $this->createMock(EntityManager::class);
         $entityManager->expects($this->once())
@@ -54,7 +51,7 @@ final class InjectDoctrineRepositoryTest extends TestCase
     ): void {
         $injectDoctrineRepository = new InjectDoctrineRepository(...array_values($values));
 
-        $mockObject = $this->createMock($repositoryClass);
+        $mockObject = $this->createStub($repositoryClass);
 
         $entityManager = $this->createMock(EntityManager::class);
         $entityManager->expects($this->once())
@@ -80,7 +77,7 @@ final class InjectDoctrineRepositoryTest extends TestCase
     {
         $injectDoctrineRepository = new InjectDoctrineRepository(...array_values($values));
 
-        $mockObject = $this->createMock($repositoryClass);
+        $mockObject = $this->createStub($repositoryClass);
 
         $entityManager = $this->createMock(EntityManager::class);
         $entityManager->expects($this->once())
@@ -149,7 +146,7 @@ final class InjectDoctrineRepositoryTest extends TestCase
 
         $injectDoctrineRepository = new InjectDoctrineRepository(EntityRepository::class, 'No-EntityManager');
 
-        $service2 = $this->createMock(Service2::class);
+        $service2 = $this->createStub(Service2::class);
         $container = $this->createMock(ContainerInterface::class);
         $container->expects($this->once())
             ->method('get')

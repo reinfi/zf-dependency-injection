@@ -6,6 +6,7 @@ namespace Reinfi\DependencyInjection\Service\Extractor;
 
 use ReflectionAttribute;
 use ReflectionClass;
+use ReflectionMethod;
 use ReflectionProperty;
 use Reinfi\DependencyInjection\Injection\InjectionInterface;
 
@@ -43,7 +44,7 @@ class AttributeExtractor implements ExtractorInterface
 
         $reflectionConstructor = $reflectionClass->getConstructor();
 
-        if ($reflectionConstructor === null) {
+        if (! $reflectionConstructor instanceof ReflectionMethod) {
             return $injections;
         }
 

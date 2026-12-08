@@ -9,9 +9,6 @@ use Reinfi\DependencyInjection\Injection\InjectionInterface;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorInterface;
 use Reinfi\DependencyInjection\Traits\CacheKeyTrait;
 
-/**
- * @package Reinfi\DependencyInjection\Service
- */
 class InjectionService
 {
     use CacheKeyTrait;
@@ -27,7 +24,7 @@ class InjectionService
      *
      * @return array<int|string, mixed>|false
      */
-    public function resolveConstructorInjection(ContainerInterface $container, string $className)
+    public function resolveConstructorInjection(ContainerInterface $container, string $className): false|array
     {
         $injections = $this->getInjections($className);
 

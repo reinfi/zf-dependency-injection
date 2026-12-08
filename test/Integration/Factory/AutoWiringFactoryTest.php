@@ -17,9 +17,6 @@ use Reinfi\DependencyInjection\Test\Service\ServiceBuildInTypeWithDefault;
 use Reinfi\DependencyInjection\Test\Service\ServiceBuildInTypeWithDefaultUsingConstant;
 use Reinfi\DependencyInjection\Test\Service\ServiceContainer;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Integration\Factory
- */
 #[Group('integration')]
 final class AutoWiringFactoryTest extends AbstractIntegration
 {
@@ -101,7 +98,7 @@ final class AutoWiringFactoryTest extends AbstractIntegration
 
         $factory = new AutoWiringFactory();
 
-        $instance = $factory->createService($pluginManager, PluginService::class, null);
+        $instance = $factory->createService($pluginManager, PluginService::class);
 
         self::assertInstanceOf(PluginService::class, $instance);
     }

@@ -7,8 +7,6 @@ namespace Reinfi\DependencyInjection\Annotation;
 use Psr\Container\ContainerInterface;
 
 /**
- * @package Reinfi\DependencyInjection\Annotation
- *
  * @Annotation
  * @Target({"PROPERTY", "METHOD"})
  * @deprecated 2.0.0 Use \Reinfi\DependencyInjection\Attribute\Inject instead

@@ -12,9 +12,6 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Attribute\InjectValidator;
 use Reinfi\DependencyInjection\Test\Service\Service1;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Attribute
- */
 final class InjectValidatorTest extends TestCase
 {
     #[DataProvider('getAttributeValues')]

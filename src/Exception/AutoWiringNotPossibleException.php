@@ -10,8 +10,6 @@ use ReflectionParameter;
 
 /**
  * @codeCoverageIgnore
- *
- * @package Reinfi\DependencyInjection\Exception
  */
 class AutoWiringNotPossibleException extends Exception
 {
@@ -34,7 +32,7 @@ class AutoWiringNotPossibleException extends Exception
             sprintf(
                 'Could not resolve variable %s as it is missing a typehint to inject into class %s',
                 $reflectionParameter->getName(),
-                $declaringClass === null ? '<unknown>' : $declaringClass->getName()
+                $declaringClass?->getName() ?? '<unknown>'
             )
         );
     }
@@ -47,7 +45,7 @@ class AutoWiringNotPossibleException extends Exception
             sprintf(
                 'Could not resolve variable %s as it is of a buildin type to inject into class %s',
                 $reflectionParameter->getName(),
-                $declaringClass === null ? '<unknown>' : $declaringClass->getName()
+                $declaringClass?->getName() ?? '<unknown>'
             )
         );
     }

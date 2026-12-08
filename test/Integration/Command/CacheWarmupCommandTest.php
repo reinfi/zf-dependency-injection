@@ -14,9 +14,6 @@ use Reinfi\DependencyInjection\Command\CacheWarmupCommand;
 use Symfony\Component\Console\Input\ArgvInput;
 use Symfony\Component\Console\Output\OutputInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Integration\Command
- */
 #[Group('integration')]
 final class CacheWarmupCommandTest extends TestCase
 {
@@ -60,7 +57,7 @@ final class CacheWarmupCommandTest extends TestCase
                 'applicationConfig' => $config,
             ]
         );
-        $output = $this->createMock(OutputInterface::class);
+        $output = $this->createStub(OutputInterface::class);
 
         $cacheWarmupCommand = new CacheWarmupCommand();
         $cacheWarmupCommand->run($argvInput, $output);

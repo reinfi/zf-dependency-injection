@@ -6,9 +6,6 @@ namespace Reinfi\DependencyInjection\Traits;
 
 use Reinfi\DependencyInjection\Config\ModuleConfig;
 
-/**
- * @package Reinfi\DependencyInjection\Traits
- */
 trait CacheKeyTrait
 {
     /**

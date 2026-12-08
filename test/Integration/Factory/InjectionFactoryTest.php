@@ -17,9 +17,6 @@ use Reinfi\DependencyInjection\Test\Service\Service3;
 use Reinfi\DependencyInjection\Test\Service\ServiceAnnotation;
 use Reinfi\DependencyInjection\Test\Service\ServiceAnnotationConstructor;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Integration\Factory
- */
 #[Group('integration')]
 final class InjectionFactoryTest extends AbstractIntegration
 {
@@ -72,7 +69,7 @@ final class InjectionFactoryTest extends AbstractIntegration
 
         $factory = new InjectionFactory();
 
-        $instance = $factory->createService($serviceManager, ServiceAnnotation::class, null);
+        $instance = $factory->createService($serviceManager, ServiceAnnotation::class);
 
         self::assertInstanceOf(ServiceAnnotation::class, $instance);
     }
@@ -88,7 +85,7 @@ final class InjectionFactoryTest extends AbstractIntegration
 
         $factory = new InjectionFactory();
 
-        $instance = $factory->createService($pluginManager, PluginService::class, null);
+        $instance = $factory->createService($pluginManager, PluginService::class);
 
         self::assertInstanceOf(PluginService::class, $instance);
     }

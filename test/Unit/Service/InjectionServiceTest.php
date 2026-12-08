@@ -14,9 +14,6 @@ use Reinfi\DependencyInjection\Test\Service\Service1;
 use Reinfi\DependencyInjection\Test\Service\Service2;
 use Reinfi\DependencyInjection\Traits\CacheKeyTrait;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Test\Unit\Service
- */
 final class InjectionServiceTest extends TestCase
 {
     use CacheKeyTrait;
@@ -53,7 +50,7 @@ final class InjectionServiceTest extends TestCase
 
         $injectionService = new InjectionService($extractor, $cache);
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $injections = $injectionService->resolveConstructorInjection($container, Service1::class);
 
@@ -92,7 +89,7 @@ final class InjectionServiceTest extends TestCase
 
         $injectionService = new InjectionService($extractor, $cache);
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $injections = $injectionService->resolveConstructorInjection($container, Service1::class);
 
@@ -102,7 +99,7 @@ final class InjectionServiceTest extends TestCase
     public function testItUsesCacheItemWhenFound(): void
     {
         $cacheKey = $this->buildCacheKey(Service1::class);
-        $extractor = $this->createMock(ExtractorInterface::class);
+        $extractor = $this->createStub(ExtractorInterface::class);
 
         $injection = $this->createMock(InjectionInterface::class);
         $injection->expects($this->once())
@@ -122,7 +119,7 @@ final class InjectionServiceTest extends TestCase
 
         $injectionService = new InjectionService($extractor, $cache);
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $injections = $injectionService->resolveConstructorInjection($container, Service1::class);
 
@@ -165,7 +162,7 @@ final class InjectionServiceTest extends TestCase
 
         $injectionService = new InjectionService($extractor, $cache);
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $injections = $injectionService->resolveConstructorInjection($container, Service1::class);
 
@@ -197,7 +194,7 @@ final class InjectionServiceTest extends TestCase
 
         $injectionService = new InjectionService($extractor, $cache);
 
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $injections = $injectionService->resolveConstructorInjection($container, Service2::class);
 

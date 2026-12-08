@@ -8,9 +8,6 @@ use Reinfi\DependencyInjection\Annotation\Inject;
 use Reinfi\DependencyInjection\Annotation\InjectConfig;
 use Reinfi\DependencyInjection\Annotation\InjectConstant;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Service
- */
 class ServiceAnnotationConstructor
 {
     /**

@@ -11,9 +11,6 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Attribute\InjectConfig;
 use Reinfi\DependencyInjection\Service\ConfigService;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Attribute
- */
 final class InjectConfigTest extends TestCase
 {
     public function testItCallsConfigServiceFromContainerWithValue(): void
@@ -21,12 +18,12 @@ final class InjectConfigTest extends TestCase
         $injectConfig = new InjectConfig('reinfi.di.test');
 
         $configService = $this->createMock(ConfigService::class);
-        $configService->method('resolve')
+        $configService->expects($this->atLeastOnce())->method('resolve')
             ->with('reinfi.di.test')
             ->willReturn(true);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with(ConfigService::class)
             ->willReturn($configService);
 
@@ -38,16 +35,16 @@ final class InjectConfigTest extends TestCase
         $injectConfig = new InjectConfig('reinfi.di.test');
 
         $configService = $this->createMock(ConfigService::class);
-        $configService->method('resolve')
+        $configService->expects($this->atLeastOnce())->method('resolve')
             ->with('reinfi.di.test')
             ->willReturn(true);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with(ConfigService::class)
             ->willReturn($configService);
 
-        $pluginManager = $this->createMock(AbstractPluginManager::class);
+        $pluginManager = $this->createStub(AbstractPluginManager::class);
         $pluginManager->method('getServiceLocator')
             ->willReturn($container);
 
@@ -64,12 +61,12 @@ final class InjectConfigTest extends TestCase
             ->willReturn([true]);
 
         $configService = $this->createMock(ConfigService::class);
-        $configService->method('resolve')
+        $configService->expects($this->atLeastOnce())->method('resolve')
             ->with('reinfi.di.test')
             ->willReturn($config);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with(ConfigService::class)
             ->willReturn($configService);
 

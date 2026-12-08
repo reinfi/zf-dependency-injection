@@ -10,9 +10,6 @@ use Reinfi\DependencyInjection\Service\AutoWiring\ResolverServiceInterface;
 use Reinfi\DependencyInjection\Service\CacheService;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Traits
- */
 trait WarmupTrait
 {
     use CacheKeyTrait;

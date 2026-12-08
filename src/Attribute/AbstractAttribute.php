@@ -7,9 +7,6 @@ namespace Reinfi\DependencyInjection\Attribute;
 use Reinfi\DependencyInjection\Injection\ContainerTrait;
 use Reinfi\DependencyInjection\Injection\InjectionInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Attribute
- */
 abstract class AbstractAttribute implements InjectionInterface
 {
     use ContainerTrait;

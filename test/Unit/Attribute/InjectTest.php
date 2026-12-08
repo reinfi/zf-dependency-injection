@@ -9,9 +9,6 @@ use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Attribute\Inject;
 use Reinfi\DependencyInjection\Service\InjectionService;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Attribute
- */
 final class InjectTest extends TestCase
 {
     public function testItCallsContainerWithValue(): void
@@ -19,7 +16,7 @@ final class InjectTest extends TestCase
         $inject = new Inject(InjectionService::class);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with(InjectionService::class)
             ->willReturn(true);
 

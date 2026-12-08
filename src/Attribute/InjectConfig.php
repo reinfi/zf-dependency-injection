@@ -9,9 +9,6 @@ use Laminas\Config\Config;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Service\ConfigService;
 
-/**
- * @package Reinfi\DependencyInjection\Attribute
- */
 #[Attribute(Attribute::TARGET_METHOD | Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class InjectConfig extends AbstractAttribute
 {

@@ -11,9 +11,6 @@ use Reinfi\DependencyInjection\Config\ModuleConfig;
 use Reinfi\DependencyInjection\Service\Extractor\Factory\YamlExtractorFactory;
 use Reinfi\DependencyInjection\Service\Extractor\YamlExtractor;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Service\Extractor\Factory
- */
 final class YamlExtractorFactoryTest extends TestCase
 {
     public function testItReturnsYamlExtractor(): void
@@ -25,7 +22,7 @@ final class YamlExtractorFactoryTest extends TestCase
         ]);
 
         $container = $this->createMock(ContainerInterface::class);
-        $container->method('get')
+        $container->expects($this->atLeastOnce())->method('get')
             ->with(ModuleConfig::class)
             ->willReturn($moduleConfig);
 

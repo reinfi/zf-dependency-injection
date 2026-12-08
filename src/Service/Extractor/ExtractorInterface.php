@@ -6,9 +6,6 @@ namespace Reinfi\DependencyInjection\Service\Extractor;
 
 use Reinfi\DependencyInjection\Injection\InjectionInterface;
 
-/**
- * @package Reinfi\DependencyInjection\Service\Extractor
- */
 interface ExtractorInterface
 {
     /**

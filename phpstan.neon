@@ -12,12 +12,8 @@ parameters:
     ignoreErrors:
         - message: '#Parameter \#1 \$configPath of method Reinfi\\DependencyInjection\\Service\\ConfigService::resolve\(\) expects string, mixed given\.#'
           path: src/AbstractFactory/Config/InjectConfigAbstractFactory.php
-        - message: '#Method Reinfi\\DependencyInjection\\Extension\\PHPStan\\Resolve\\AutoWiringClassesResolver::findAutowiredClasses\(\) should return array<string> but returns array\.#'
-          path: src/Extension/PHPStan/Resolve/AutoWiringClassesResolver.php
         - message: '#Method Reinfi\\DependencyInjection\\Module::getConfig\(\) should return array but returns mixed\.#'
           path: src/Module.php
-        - message: '#Method Reinfi\\DependencyInjection\\Service\\Extractor\\ExtractorChain::(getPropertiesInjections|getConstructorInjections)\(\) should return array<.*InjectionInterface> but returns array\.#'
-          path: src/Service/Extractor/ExtractorChain.php
         - message: '#Trait Reinfi\\DependencyInjection\\Traits\\WarmupTrait is used zero times and is not analysed\.#'
           path: src/Traits/WarmupTrait.php
         - message: '#.*#'

@@ -7,9 +7,6 @@ namespace Reinfi\DependencyInjection\Test\Service;
 use Reinfi\DependencyInjection\Annotation\Inject;
 use Reinfi\DependencyInjection\Annotation\InjectConfig;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Service
- */
 class ServiceAnnotation
 {
     public function __construct(

@@ -8,14 +8,11 @@ use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Injection\AutoWiringContainer;
 
-/**
- * @package Reinfi\DependencyInjection\Test\Unit\Injection
- */
 final class AutoWiringContainerTest extends TestCase
 {
     public function testItReturnsContainer(): void
     {
-        $container = $this->createMock(ContainerInterface::class);
+        $container = $this->createStub(ContainerInterface::class);
 
         $autoWiringContainer = new AutoWiringContainer();
 

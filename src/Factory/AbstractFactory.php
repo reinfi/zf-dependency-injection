@@ -8,10 +8,8 @@ use Laminas\ServiceManager\Exception\InvalidServiceException;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use ReflectionClass;
+use ReflectionException;
 
-/**
- * @package Reinfi\DependencyInjection\Factory
- */
 abstract class AbstractFactory implements FactoryInterface
 {
     /**
@@ -44,7 +42,7 @@ abstract class AbstractFactory implements FactoryInterface
     /**
      * @param class-string $className
      * @param array<int|string, mixed> $injections
-     * @throws \ReflectionException
+     * @throws ReflectionException
      */
     protected function buildInstance(string $className, array $injections): object
     {
