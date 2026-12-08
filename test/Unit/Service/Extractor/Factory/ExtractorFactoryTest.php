@@ -9,7 +9,6 @@ use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use ReflectionClass;
 use Reinfi\DependencyInjection\Config\ModuleConfig;
-use Reinfi\DependencyInjection\Service\Extractor\AnnotationExtractor;
 use Reinfi\DependencyInjection\Service\Extractor\AttributeExtractor;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorChain;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorInterface;
@@ -24,7 +23,6 @@ final class ExtractorFactoryTest extends TestCase
         ]);
 
         $configuredExtractor = $this->createStub(ExtractorInterface::class);
-        $annotationExtractor = $this->createStub(AnnotationExtractor::class);
         $attributeExtractor = $this->createStub(AttributeExtractor::class);
         $container = $this->createStub(ContainerInterface::class);
 
@@ -32,79 +30,6 @@ final class ExtractorFactoryTest extends TestCase
             ->willReturnCallback(fn (string $service): mixed => match ($service) {
                 ModuleConfig::class => $moduleConfig->toArray(),
                 ExtractorInterface::class => $configuredExtractor,
-                AnnotationExtractor::class => $annotationExtractor,
-                AttributeExtractor::class => $attributeExtractor,
-                default => null,
-            });
-
-        $extractorFactory = new ExtractorFactory();
-
-        $extractor = $extractorFactory($container);
-
-        self::assertInstanceOf(ExtractorChain::class, $extractor);
-
-        $reflectionClass = new ReflectionClass($extractor);
-        $reflectionProperty = $reflectionClass->getProperty('chain');
-
-        $chain = $reflectionProperty->getValue($extractor);
-
-        self::assertIsArray($chain);
-
-        self::assertCount(3, $chain);
-
-        self::assertContainsOnlyInstancesOf(ExtractorInterface::class, $chain);
-    }
-
-    public function testItReturnsArrayOfExtractorsDefinedInConfig(): void
-    {
-        $moduleConfig = new Config([
-            'extractor' => [AttributeExtractor::class],
-        ]);
-
-        $configuredExtractor = $this->createStub(ExtractorInterface::class);
-        $annotationExtractor = $this->createStub(AnnotationExtractor::class);
-        $attributeExtractor = $this->createStub(AttributeExtractor::class);
-        $container = $this->createStub(ContainerInterface::class);
-
-        $container->method('get')
-            ->willReturnCallback(fn (string $service): mixed => match ($service) {
-                ModuleConfig::class => $moduleConfig->toArray(),
-                ExtractorInterface::class => $configuredExtractor,
-                AnnotationExtractor::class => $annotationExtractor,
-                AttributeExtractor::class => $attributeExtractor,
-                default => null,
-            });
-
-        $extractorFactory = new ExtractorFactory();
-
-        $extractor = $extractorFactory($container);
-
-        self::assertInstanceOf(ExtractorChain::class, $extractor);
-
-        $reflectionClass = new ReflectionClass($extractor);
-        $reflectionProperty = $reflectionClass->getProperty('chain');
-
-        $chain = $reflectionProperty->getValue($extractor);
-
-        self::assertIsArray($chain);
-
-        self::assertCount(3, $chain);
-
-        self::assertContainsOnlyInstancesOf(ExtractorInterface::class, $chain);
-    }
-
-    public function testItReturnsAnnotationExtractorIfNoneDefined(): void
-    {
-        $moduleConfig = new Config([]);
-
-        $annotationExtractor = $this->createStub(AnnotationExtractor::class);
-        $attributeExtractor = $this->createStub(AttributeExtractor::class);
-        $container = $this->createStub(ContainerInterface::class);
-
-        $container->method('get')
-            ->willReturnCallback(fn (string $service): mixed => match ($service) {
-                ModuleConfig::class => $moduleConfig->toArray(),
-                AnnotationExtractor::class => $annotationExtractor,
                 AttributeExtractor::class => $attributeExtractor,
                 default => null,
             });
@@ -124,7 +49,75 @@ final class ExtractorFactoryTest extends TestCase
 
         self::assertCount(2, $chain);
 
-        self::assertInstanceOf(AnnotationExtractor::class, $chain[0]);
+        self::assertContainsOnlyInstancesOf(ExtractorInterface::class, $chain);
+    }
+
+    public function testItReturnsArrayOfExtractorsDefinedInConfig(): void
+    {
+        $moduleConfig = new Config([
+            'extractor' => [AttributeExtractor::class],
+        ]);
+
+        $configuredExtractor = $this->createStub(ExtractorInterface::class);
+        $attributeExtractor = $this->createStub(AttributeExtractor::class);
+        $container = $this->createStub(ContainerInterface::class);
+
+        $container->method('get')
+            ->willReturnCallback(fn (string $service): mixed => match ($service) {
+                ModuleConfig::class => $moduleConfig->toArray(),
+                ExtractorInterface::class => $configuredExtractor,
+                AttributeExtractor::class => $attributeExtractor,
+                default => null,
+            });
+
+        $extractorFactory = new ExtractorFactory();
+
+        $extractor = $extractorFactory($container);
+
+        self::assertInstanceOf(ExtractorChain::class, $extractor);
+
+        $reflectionClass = new ReflectionClass($extractor);
+        $reflectionProperty = $reflectionClass->getProperty('chain');
+
+        $chain = $reflectionProperty->getValue($extractor);
+
+        self::assertIsArray($chain);
+
+        self::assertCount(2, $chain);
+
+        self::assertContainsOnlyInstancesOf(ExtractorInterface::class, $chain);
+    }
+
+    public function testItReturnsAttributeExtractorIfNoneDefined(): void
+    {
+        $moduleConfig = new Config([]);
+
+        $attributeExtractor = $this->createStub(AttributeExtractor::class);
+        $container = $this->createStub(ContainerInterface::class);
+
+        $container->method('get')
+            ->willReturnCallback(fn (string $service): mixed => match ($service) {
+                ModuleConfig::class => $moduleConfig->toArray(),
+                AttributeExtractor::class => $attributeExtractor,
+                default => null,
+            });
+
+        $extractorFactory = new ExtractorFactory();
+
+        $extractor = $extractorFactory($container);
+
+        self::assertInstanceOf(ExtractorChain::class, $extractor);
+
+        $reflectionClass = new ReflectionClass($extractor);
+        $reflectionProperty = $reflectionClass->getProperty('chain');
+
+        $chain = $reflectionProperty->getValue($extractor);
+
+        self::assertIsArray($chain);
+
+        self::assertCount(1, $chain);
+
+        self::assertInstanceOf(AttributeExtractor::class, $chain[0]);
 
         self::assertContainsOnlyInstancesOf(ExtractorInterface::class, $chain);
     }

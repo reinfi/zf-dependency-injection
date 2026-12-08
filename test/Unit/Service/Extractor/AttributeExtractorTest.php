@@ -14,7 +14,7 @@ use Reinfi\DependencyInjection\Test\Service\ServiceAttributeConstructor;
 
 final class AttributeExtractorTest extends TestCase
 {
-    public function testItResolvesPropertyAnnotations(): void
+    public function testItResolvesPropertyAttributes(): void
     {
         $isPhp8OrAbove = version_compare(PHP_VERSION, '8.0.0') >= 0;
 
@@ -30,7 +30,7 @@ final class AttributeExtractorTest extends TestCase
         self::assertContainsOnlyInstancesOf(InjectionInterface::class, $injections);
     }
 
-    public function testItResolvesConstructorAnnotations(): void
+    public function testItResolvesConstructorAttributes(): void
     {
         $isPhp8OrAbove = version_compare(PHP_VERSION, '8.0.0') >= 0;
 

@@ -4,7 +4,6 @@ parameters:
         - src
     excludePaths:
         analyse:
-            - %currentWorkingDirectory%/src/Annotation
             - %currentWorkingDirectory%/src/Command*
             - %currentWorkingDirectory%/src/Service/Extractor/AttributeExtractor.php
     ignoreErrors:

@@ -4,14 +4,12 @@ declare(strict_types=1);
 
 namespace Reinfi\DependencyInjection\Test\Service;
 
-use Reinfi\DependencyInjection\Annotation\InjectParent;
+use Reinfi\DependencyInjection\Attribute\InjectParent;
 
 class PluginService
 {
     public function __construct(
-        /**
-         * @InjectParent("Reinfi\DependencyInjection\Test\Service\Service2")
-         */
+        #[InjectParent("Reinfi\DependencyInjection\Test\Service\Service2")]
         protected Service2 $service2
     ) {
     }

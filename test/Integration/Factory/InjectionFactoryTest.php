@@ -11,38 +11,10 @@ use Reinfi\DependencyInjection\Factory\InjectionFactory;
 use Reinfi\DependencyInjection\Test\Base\AbstractIntegration;
 use Reinfi\DependencyInjection\Test\Service\PluginService;
 use Reinfi\DependencyInjection\Test\Service\Service3;
-use Reinfi\DependencyInjection\Test\Service\ServiceAnnotation;
-use Reinfi\DependencyInjection\Test\Service\ServiceAnnotationConstructor;
 
 #[Group('integration')]
 final class InjectionFactoryTest extends AbstractIntegration
 {
-    public function testItCreatesServiceWithDependencies(): void
-    {
-        $serviceManager = $this->getServiceManager(require __DIR__ . '/../../resources/config.php');
-
-        $factory = new InjectionFactory();
-
-        $instance = $factory->createService($serviceManager, ServiceAnnotation::class, ServiceAnnotation::class);
-
-        self::assertInstanceOf(ServiceAnnotation::class, $instance);
-    }
-
-    public function testItCreatesServiceWithDependenciesFromConstructor(): void
-    {
-        $serviceManager = $this->getServiceManager(require __DIR__ . '/../../resources/config.php');
-
-        $factory = new InjectionFactory();
-
-        $instance = $factory->createService(
-            $serviceManager,
-            ServiceAnnotationConstructor::class,
-            ServiceAnnotationConstructor::class
-        );
-
-        self::assertInstanceOf(ServiceAnnotationConstructor::class, $instance);
-    }
-
     public function testItCreatesServiceWithNoInjectionsDefined(): void
     {
         $serviceManager = $this->getServiceManager([
@@ -62,13 +34,19 @@ final class InjectionFactoryTest extends AbstractIntegration
 
     public function testItCreatesServiceFromCanonicalName(): void
     {
-        $serviceManager = $this->getServiceManager(require __DIR__ . '/../../resources/config.php');
+        $serviceManager = $this->getServiceManager([
+            'service_manager' => [
+                'factories' => [
+                    Service3::class => InjectionFactory::class,
+                ],
+            ],
+        ]);
 
         $factory = new InjectionFactory();
 
-        $instance = $factory->createService($serviceManager, ServiceAnnotation::class);
+        $instance = $factory->createService($serviceManager, Service3::class);
 
-        self::assertInstanceOf(ServiceAnnotation::class, $instance);
+        self::assertInstanceOf(Service3::class, $instance);
     }
 
     public function testItCreatesServiceFromPluginManager(): void
