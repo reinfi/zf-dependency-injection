@@ -59,6 +59,23 @@ class AttributeExtractor implements ExtractorInterface
             $injections[] = $injection;
         }
 
+        // attributes on (non-promoted) parameters, promoted parameters are
+        // already read as properties by getPropertiesInjections
+        foreach ($reflectionConstructor->getParameters() as $parameter) {
+            if ($parameter->isPromoted()) {
+                continue;
+            }
+
+            foreach ($parameter->getAttributes() as $attribute) {
+                $injection = $this->getInjectionFromAttribute($attribute);
+                if (! $injection instanceof InjectionInterface) {
+                    continue;
+                }
+
+                $injections[] = $injection;
+            }
+        }
+
         return $injections;
     }
 
