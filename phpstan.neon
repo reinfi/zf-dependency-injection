@@ -7,8 +7,6 @@ parameters:
             - %currentWorkingDirectory%/src/Annotation
             - %currentWorkingDirectory%/src/Command*
             - %currentWorkingDirectory%/src/Service/Extractor/AttributeExtractor.php
-            - %currentWorkingDirectory%/src/Service/Extractor/Factory/YamlExtractorFactory.php
-            - %currentWorkingDirectory%/src/Service/Extractor/YamlExtractor.php
     ignoreErrors:
         - message: '#Parameter \#1 \$configPath of method Reinfi\\DependencyInjection\\Service\\ConfigService::resolve\(\) expects string, mixed given\.#'
           path: src/AbstractFactory/Config/InjectConfigAbstractFactory.php

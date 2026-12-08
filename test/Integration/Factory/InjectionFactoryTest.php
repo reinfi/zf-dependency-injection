@@ -6,13 +6,10 @@ namespace Reinfi\DependencyInjection\Test\Integration\Factory;
 
 use Laminas\ServiceManager\AbstractPluginManager;
 use Laminas\ServiceManager\Exception\InvalidServiceException;
-use Laminas\Stdlib\ArrayUtils;
 use PHPUnit\Framework\Attributes\Group;
 use Reinfi\DependencyInjection\Factory\InjectionFactory;
-use Reinfi\DependencyInjection\Service\Extractor\YamlExtractor;
 use Reinfi\DependencyInjection\Test\Base\AbstractIntegration;
 use Reinfi\DependencyInjection\Test\Service\PluginService;
-use Reinfi\DependencyInjection\Test\Service\Service1;
 use Reinfi\DependencyInjection\Test\Service\Service3;
 use Reinfi\DependencyInjection\Test\Service\ServiceAnnotation;
 use Reinfi\DependencyInjection\Test\Service\ServiceAnnotationConstructor;
@@ -99,27 +96,5 @@ final class InjectionFactoryTest extends AbstractIntegration
         $factory = new InjectionFactory();
 
         $factory->createService($serviceManager, 'NoServiceClass', 'NoServiceClass');
-    }
-
-    public function testItResolvesYamlInjections(): void
-    {
-        $config = ArrayUtils::merge(
-            require __DIR__ . '/../../resources/config.php',
-            [
-                'reinfi.dependencyInjection' => [
-                    'extractor' => YamlExtractor::class,
-                    'extractor_options' => [
-                        'file' => __DIR__ . '/../../resources/services.yml',
-                    ],
-                ],
-            ]
-        );
-        $container = $this->getServiceManager($config);
-
-        $factory = new InjectionFactory();
-
-        $instance = $factory->createService($container, Service1::class, Service1::class);
-
-        self::assertInstanceOf(Service1::class, $instance);
     }
 }

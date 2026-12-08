@@ -14,17 +14,16 @@ use Reinfi\DependencyInjection\Service\Extractor\AttributeExtractor;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorChain;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorInterface;
 use Reinfi\DependencyInjection\Service\Extractor\Factory\ExtractorFactory;
-use Reinfi\DependencyInjection\Service\Extractor\YamlExtractor;
 
 final class ExtractorFactoryTest extends TestCase
 {
     public function testItReturnsExtractorDefinedInConfig(): void
     {
         $moduleConfig = new Config([
-            'extractor' => YamlExtractor::class,
+            'extractor' => AttributeExtractor::class,
         ]);
 
-        $yamlExtractor = $this->createStub(YamlExtractor::class);
+        $configuredExtractor = $this->createStub(ExtractorInterface::class);
         $annotationExtractor = $this->createStub(AnnotationExtractor::class);
         $attributeExtractor = $this->createStub(AttributeExtractor::class);
         $container = $this->createStub(ContainerInterface::class);
@@ -32,7 +31,7 @@ final class ExtractorFactoryTest extends TestCase
         $container->method('get')
             ->willReturnCallback(fn (string $service): mixed => match ($service) {
                 ModuleConfig::class => $moduleConfig->toArray(),
-                YamlExtractor::class => $yamlExtractor,
+                ExtractorInterface::class => $configuredExtractor,
                 AnnotationExtractor::class => $annotationExtractor,
                 AttributeExtractor::class => $attributeExtractor,
                 default => null,
@@ -59,10 +58,10 @@ final class ExtractorFactoryTest extends TestCase
     public function testItReturnsArrayOfExtractorsDefinedInConfig(): void
     {
         $moduleConfig = new Config([
-            'extractor' => [YamlExtractor::class],
+            'extractor' => [AttributeExtractor::class],
         ]);
 
-        $yamlExtractor = $this->createStub(YamlExtractor::class);
+        $configuredExtractor = $this->createStub(ExtractorInterface::class);
         $annotationExtractor = $this->createStub(AnnotationExtractor::class);
         $attributeExtractor = $this->createStub(AttributeExtractor::class);
         $container = $this->createStub(ContainerInterface::class);
@@ -70,7 +69,7 @@ final class ExtractorFactoryTest extends TestCase
         $container->method('get')
             ->willReturnCallback(fn (string $service): mixed => match ($service) {
                 ModuleConfig::class => $moduleConfig->toArray(),
-                YamlExtractor::class => $yamlExtractor,
+                ExtractorInterface::class => $configuredExtractor,
                 AnnotationExtractor::class => $annotationExtractor,
                 AttributeExtractor::class => $attributeExtractor,
                 default => null,

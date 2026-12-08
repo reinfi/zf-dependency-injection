@@ -29,8 +29,6 @@ use Reinfi\DependencyInjection\Service\Extractor\AttributeExtractor;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorInterface;
 use Reinfi\DependencyInjection\Service\Extractor\Factory\AnnotationExtractorFactory;
 use Reinfi\DependencyInjection\Service\Extractor\Factory\ExtractorFactory;
-use Reinfi\DependencyInjection\Service\Extractor\Factory\YamlExtractorFactory;
-use Reinfi\DependencyInjection\Service\Extractor\YamlExtractor;
 use Reinfi\DependencyInjection\Service\Factory\AutoWiringServiceFactory;
 use Reinfi\DependencyInjection\Service\Factory\CacheServiceFactory;
 use Reinfi\DependencyInjection\Service\Factory\ConfigServiceFactory;
@@ -43,7 +41,6 @@ return [
             ModuleConfig::class => ModuleConfigFactory::class,
             AnnotationExtractor::class => AnnotationExtractorFactory::class,
             AttributeExtractor::class => InvokableFactory::class,
-            YamlExtractor::class => YamlExtractorFactory::class,
             InjectionService::class => InjectionServiceFactory::class,
             CacheService::class => CacheServiceFactory::class,
             ConfigService::class => ConfigServiceFactory::class,

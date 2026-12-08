@@ -1,4 +1,4 @@
-Configure dependency injection in Laminas or Mezzio using attributes (PHP 8.0+), yaml or autowiring.
+Configure dependency injection in Laminas or Mezzio using attributes (PHP 8.0+) or autowiring.
 
 Heavily inspired by https://github.com/mikemix/mxdiModule.
 
@@ -8,11 +8,10 @@ Heavily inspired by https://github.com/mikemix/mxdiModule.
 2. [AutoWiring](#autowiring)
 3. [Attributes](#attributes)
 4. [Annotations (Deprecated)](#annotations)
-5. [YAML (Deprecated)](#yaml)
-6. [Caching](#caching)
-7. [PHPStan Extension](#phpstan-extension)
-8. [Rector Sets](#rector-sets)
-9. [Console commands](#console-commands)
+5. [Caching](#caching)
+6. [PHPStan Extension](#phpstan-extension)
+7. [Rector Sets](#rector-sets)
+8. [Console commands](#console-commands)
 
 ### Installation
 
@@ -195,23 +194,6 @@ public function __construct(MyService $service)
 The order is important, and you should decide between constructor or property annotations.
 ##### Adding own annotations
 If you want to use your own annotation, you need to implement the AnnotationInterface.
-### YAML (Deprecated)
-> **Note**: YAML configuration is deprecated and will be removed in a future version. Please use Attributes or Autowiring instead, which provide the same functionality with a more modern approach.
-
-You can specify your dependencies within a yaml file.
-```yaml
-YourService:
-  - {type: Inject, value: AnotherService}
-```
-To enable YAML usage, you need to specify the following configuration
-```php
-'reinfi.dependencyInjection' => [
-    'extractor' => YamlExtractor::class,
-    'extractor_options => [
-        'file' => 'path_to_your_yaml_file.yml',
-    ],
-]
-```
 ### Caching
 Parsing mapping sources is very heavy. You *should* enable the cache on production servers.
 You can set up caching easily with any custom or pre-existing PSR-16 cache adapter.
