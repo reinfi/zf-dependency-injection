@@ -42,7 +42,7 @@
         "laminas/laminas-config-aggregator": "^1.17",
         "laminas/laminas-view": "^2.36",
         "laminas/laminas-http": "^2.23",
-        "laminas/laminas-i18n": "^2.29",
+        "laminas/laminas-i18n": "^3.0",
         "phpunit/phpunit": "^12.0 || ^13.0",
         "doctrine/orm": "^3.0",
         "phpstan/phpstan": "^2.0.1",
