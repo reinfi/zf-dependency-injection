@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Reinfi\DependencyInjection\Command;
 
 use InvalidArgumentException;
-use Laminas\Mvc\Application;
+use Laminas\ServiceManager\ServiceManager;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Service\AutoWiring\ResolverService;
 use Reinfi\DependencyInjection\Service\CacheService;
@@ -49,8 +49,7 @@ class CacheWarmupCommand extends Command
             throw new InvalidArgumentException(sprintf('Invalid config path: %s', $config));
         }
 
-        $serviceManager = Application::init(include $path)
-            ->getServiceManager();
+        $serviceManager = $this->createServiceManager(include $path);
 
         $serviceManagerConfig = $this->getServiceManagerConfig($serviceManager);
 
@@ -64,6 +63,18 @@ class CacheWarmupCommand extends Command
         $output->writeln('Finished cache warmup');
 
         return self::SUCCESS;
+    }
+
+    private function createServiceManager(mixed $applicationConfig): ServiceManager
+    {
+        if (! is_array($applicationConfig)) {
+            throw new InvalidArgumentException('Config file must return an array');
+        }
+
+        $serviceManager = new ServiceManager($applicationConfig['service_manager'] ?? []);
+        $serviceManager->setService('config', $applicationConfig);
+
+        return $serviceManager;
     }
 
     private function getServiceManagerConfig(ContainerInterface $container): array

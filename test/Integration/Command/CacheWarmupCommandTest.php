@@ -28,7 +28,7 @@ final class CacheWarmupCommandTest extends TestCase
 
     public function testItWarmsupCacheEntries(): void
     {
-        $config = __DIR__ . '/../../resources/application_config.php';
+        $config = __DIR__ . '/../../resources/warmup_config.php';
 
         $argvInput = new ArgvInput(
             [
@@ -49,7 +49,7 @@ final class CacheWarmupCommandTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        $config = __DIR__ . '/../resources/application_config.php';
+        $config = __DIR__ . '/../resources/warmup_config.php';
 
         $argvInput = new ArgvInput(
             [

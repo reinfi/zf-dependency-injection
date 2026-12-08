@@ -245,8 +245,10 @@ parameters:
 For example, `tests/service-manager.php` would look something like this:
 
 ```php
-$app = \Laminas\Mvc\Application::init($config);
-return $app->getServiceManager();
+$config = require $configPath;
+$serviceManager = new \Laminas\ServiceManager\ServiceManager($config['service_manager'] ?? []);
+$serviceManager->setService('config', $config);
+return $serviceManager;
 ```
 
 ### Rector Sets
@@ -263,9 +265,11 @@ return static function (RectorConfig $rectorConfig): void {
 ```
 
 ### Console commands
-* Warmup script for Laminas: php bin/zf-dependency-injection-cache-warmup
+* Warmup script: php bin/zf-dependency-injection-cache-warmup <configPath>
   Fills the cache with every injection required by a class.
   This can either be via AutoWiringFactory or InjectionFactory.
+  The config file must return an array with a `service_manager` section and
+  is used as the `config` service of the container.
 
 ### FAQ
 Feel free to ask any questions or open your own pull requests.

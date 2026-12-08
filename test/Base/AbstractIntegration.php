@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Reinfi\DependencyInjection\Test\Base;
 
-use Laminas\Mvc\Service\ServiceManagerConfig;
+use Laminas\ServiceManager\Config;
 use Laminas\ServiceManager\ServiceManager;
 use Laminas\Stdlib\ArrayUtils;
 use PHPUnit\Framework\TestCase;
@@ -39,7 +39,7 @@ abstract class AbstractIntegration extends TestCase
         if ($constructorParameter->getType()->isBuiltin()) {
             $container = new ServiceManager($services);
         } else {
-            $container = new ServiceManager(new ServiceManagerConfig($services));
+            $container = new ServiceManager(new Config($services));
         }
 
         $container->setService('config', $config);
