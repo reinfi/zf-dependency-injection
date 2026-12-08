@@ -6,7 +6,6 @@
     "excludes": [
       "./src/Module.php",
       "./src/Command/CacheWarmupCommand.php",
-      "./src/Controller/CacheWarmupController.php",
       "./src/Traits/WarmupTrait.php"
     ]
   },
