@@ -16,6 +16,13 @@ jobs:
       max-parallel: 3
       matrix:
         php: ['8.3', '8.4', '8.5', '8.6']
+        include:
+          # dev dependencies (laminas-mvc 3, laminas-serializer 2, laminas-view 2)
+          # do not declare PHP 8.5/8.6 support yet, but run fine on it
+          - php: '8.5'
+            composer_flags: '--ignore-platform-req=php'
+          - php: '8.6'
+            composer_flags: '--ignore-platform-req=php'
     name: PHP ${{ matrix.php }} ${{ matrix.description }}
     steps:
       - name: Checkout
@@ -38,7 +45,7 @@ jobs:
           restore-keys: ${{ runner.os }}-composer-
 
       - name: Install dependencies
-        run: composer update --no-interaction
+        run: composer update --no-interaction ${{ matrix.composer_flags }}
 
       - name: Run phpstan
         run: composer phpstan
