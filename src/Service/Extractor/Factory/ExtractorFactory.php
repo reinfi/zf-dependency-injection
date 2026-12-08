@@ -7,7 +7,6 @@ namespace Reinfi\DependencyInjection\Service\Extractor\Factory;
 use InvalidArgumentException;
 use Psr\Container\ContainerInterface;
 use Reinfi\DependencyInjection\Config\ModuleConfig;
-use Reinfi\DependencyInjection\Service\Extractor\AnnotationExtractor;
 use Reinfi\DependencyInjection\Service\Extractor\AttributeExtractor;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorChain;
 use Reinfi\DependencyInjection\Service\Extractor\ExtractorInterface;
@@ -20,10 +19,6 @@ class ExtractorFactory
         $config = $container->get(ModuleConfig::class);
 
         $extractors = $this->extractorsFromConfig($container, $config);
-
-        if (class_exists('Doctrine\Common\Annotations\AnnotationReader')) {
-            $extractors[] = $container->get(AnnotationExtractor::class);
-        }
 
         $extractors[] = $container->get(AttributeExtractor::class);
 

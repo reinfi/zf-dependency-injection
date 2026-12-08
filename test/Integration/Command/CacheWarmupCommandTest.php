@@ -7,9 +7,6 @@ namespace Reinfi\DependencyInjection\Test\Integration\Command;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
-use Reinfi\DependencyInjection\Annotation\Inject;
-use Reinfi\DependencyInjection\Annotation\InjectConfig;
-use Reinfi\DependencyInjection\Annotation\InjectConstant;
 use Reinfi\DependencyInjection\Command\CacheWarmupCommand;
 use Symfony\Component\Console\Input\ArgvInput;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -17,15 +14,6 @@ use Symfony\Component\Console\Output\OutputInterface;
 #[Group('integration')]
 final class CacheWarmupCommandTest extends TestCase
 {
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        class_exists(Inject::class);
-        class_exists(InjectConfig::class);
-        class_exists(InjectConstant::class);
-    }
-
     public function testItWarmsupCacheEntries(): void
     {
         $config = __DIR__ . '/../../resources/warmup_config.php';

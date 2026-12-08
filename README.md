@@ -7,11 +7,10 @@ Heavily inspired by https://github.com/mikemix/mxdiModule.
 1. [Installation](#installation)
 2. [AutoWiring](#autowiring)
 3. [Attributes](#attributes)
-4. [Annotations (Deprecated)](#annotations)
-5. [Caching](#caching)
-6. [PHPStan Extension](#phpstan-extension)
-7. [Rector Sets](#rector-sets)
-8. [Console commands](#console-commands)
+4. [Caching](#caching)
+5. [PHPStan Extension](#phpstan-extension)
+6. [Rector Sets](#rector-sets)
+7. [Console commands](#console-commands)
 
 ### Installation
 
@@ -83,7 +82,7 @@ The following attributes are supported:
 * InjectConfig (dot-separated path to a config value, e.g., service_manager.factories)
 * InjectContainer (directly inject container interface)
 
-Also, in addition, there are several annotations to inject from plugin managers.
+Also, in addition, there are several attributes to inject from plugin managers.
 * InjectViewHelper
 * InjectFilter
 * InjectInputFilter
@@ -122,78 +121,7 @@ public function __construct(MyService $service)
     $this->service = $service;
 }
 ```
-The order is important and you should decide between constructor or property annotations.
-
-### Annotations (Deprecated)
-> **Note**: Annotations are deprecated and will be removed in a future version. Please use Attributes instead, which provide the same functionality with a more modern syntax.
-
-To use annotations for your dependencies you need to specify the 'InjectionFactory' within the service manager configuration.
-```php
-'service_manager' => [
-    'factories' => [
-        YourService::class => \Reinfi\DependencyInjection\Factory\InjectionFactory::class,
-    ],
-]
-```
-The following annotations are supported:
-* Inject (directly injects a service from the service locator)
-* InjectParent (must be used if you inject a service from a plugin manager)
-* InjectConfig (dot-separated path to a config value, e.g., service_manager.factories)
-* InjectContainer (directly inject container interface)
-
-Also, in addition, there are several annotations to inject from plugin managers.
-* InjectViewHelper
-* InjectFilter
-* InjectInputFilter
-* InjectValidator
-* InjectHydrator
-* InjectFormElement
-
-You can either pass directly the required service name, or if you need options, you can pass them as follows:
-```php
-@InjectFormElement(name="Service", options={"field": "value"})
-```
-
-If you need a doctrine repository, there is also an annotation.
-* InjectDoctrineRepository
-
-It is only constructor injection supported, if you need di from setters, you need to use delegator factories.
-
-You can add the annotations at properties or at the __construct method.
-
-```php
-use Reinfi\DependencyInjection\Annotation\Inject;
-
-/**
- * @Inject("Namespace\MyService")
- */
-private MyService $service;
-
-/**
- * @param MyService $service
- */
-public function __construct(
-    MyService $service,
-) {
-    $this->service = $service;
-}
-```
-or
-
-```php
-use Reinfi\DependencyInjection\Annotation\Inject;
-
-/**
- * @Inject("Namespace\MyService")
- */
-public function __construct(MyService $service) 
-{
-    $this->service = $service;
-}
-```
-The order is important, and you should decide between constructor or property annotations.
-##### Adding own annotations
-If you want to use your own annotation, you need to implement the AnnotationInterface.
+The order is important and you should decide between constructor or property attributes.
 ### Caching
 Parsing mapping sources is very heavy. You *should* enable the cache on production servers.
 You can set up caching easily with any custom or pre-existing PSR-16 cache adapter.

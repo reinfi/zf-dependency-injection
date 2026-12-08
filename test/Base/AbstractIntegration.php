@@ -9,24 +9,9 @@ use Laminas\ServiceManager\ServiceManager;
 use Laminas\Stdlib\ArrayUtils;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
-use Reinfi\DependencyInjection\Annotation\Inject;
-use Reinfi\DependencyInjection\Annotation\InjectConfig;
-use Reinfi\DependencyInjection\Annotation\InjectConstant;
-use Reinfi\DependencyInjection\Annotation\InjectParent;
 
 abstract class AbstractIntegration extends TestCase
 {
-    public static function setUpBeforeClass(): void
-    {
-        parent::setUpBeforeClass();
-
-        // Needed to find annotations through the reader
-        class_exists(Inject::class);
-        class_exists(InjectParent::class);
-        class_exists(InjectConfig::class);
-        class_exists(InjectConstant::class);
-    }
-
     protected function getServiceManager(array $config = []): ServiceManager
     {
         $moduleServices = require __DIR__ . '/../../config/module.config.php';
